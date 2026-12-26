@@ -224,13 +224,13 @@ h3, h4 {
   animation: studio-pulse 2.2s ease-in-out infinite;
 }
 
-/* Scroll-triggered reveal & stagger (noticeable studio weight) */
+/* Scroll-triggered reveal & stagger (crisp, unmistakable studio entrance) */
 .studio-reveal {
   opacity: 0;
-  transform: translateY(46px) scale(0.96);
+  transform: translateY(48px) scale(0.95);
   transition:
-    opacity 760ms cubic-bezier(0.16, 1, 0.3, 1),
-    transform 760ms cubic-bezier(0.16, 1, 0.3, 1);
+    opacity 780ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 780ms cubic-bezier(0.16, 1, 0.3, 1);
   will-change: opacity, transform;
 }
 
@@ -241,10 +241,10 @@ h3, h4 {
 
 .studio-stagger-item {
   opacity: 0;
-  transform: translateY(38px) scale(0.94);
+  transform: translateY(40px) scale(0.93);
   transition:
-    opacity 700ms cubic-bezier(0.16, 1, 0.3, 1),
-    transform 700ms cubic-bezier(0.16, 1, 0.3, 1);
+    opacity 720ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 720ms cubic-bezier(0.16, 1, 0.3, 1);
   transition-delay: var(--stagger-delay, 0ms);
   will-change: opacity, transform;
 }
@@ -281,9 +281,10 @@ h3, h4 {
   opacity: 1;
 }
 
-/* Desktop-only crisp hairline border spotlight (no muddy inner blob) */
+/* Desktop-only crisp 1px specular border highlight + 3D tilt (zero muddy wash) */
 .studio-spotlight-card {
   position: relative;
+  transform-style: preserve-3d;
   transition:
     transform 240ms cubic-bezier(0.16, 1, 0.3, 1),
     border-color 200ms ease,
@@ -292,10 +293,6 @@ h3, h4 {
 }
 
 @media (pointer: fine) {
-  .studio-spotlight-card:hover {
-    transform: translateY(-3px);
-  }
-
   .studio-spotlight-card::before {
     content: "";
     position: absolute;
@@ -303,17 +300,17 @@ h3, h4 {
     border-radius: inherit;
     padding: 1px;
     background: radial-gradient(
-      220px circle at var(--mx, -999px) var(--my, -999px),
-      rgba(45, 212, 191, 0.5),
-      rgba(45, 212, 191, 0.08) 45%,
-      transparent 75%
+      240px circle at var(--mx, -999px) var(--my, -999px),
+      rgba(244, 247, 250, 0.45),
+      rgba(45, 212, 191, 0.35) 38%,
+      transparent 72%
     );
     -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
     -webkit-mask-composite: xor;
     mask-composite: exclude;
     opacity: 0;
     pointer-events: none;
-    transition: opacity 200ms ease;
+    transition: opacity 180ms ease;
   }
 
   .studio-spotlight-card:hover::before {

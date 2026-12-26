@@ -9,6 +9,7 @@ import { FaqAccordion } from "@/components/faq-accordion";
 import { ContactForm } from "@/components/contact-form";
 import { HashScroll } from "@/components/hash-scroll";
 import { ScrollProgressBar } from "@/components/motion/scroll-progress";
+import { CustomCursor } from "@/components/motion/custom-cursor";
 import { Reveal, StaggerItem, WordReveal } from "@/components/motion/reveal";
 import { SpotlightCard } from "@/components/motion/spotlight-card";
 import { MagneticWrap } from "@/components/motion/magnetic-button";
@@ -89,19 +90,19 @@ async function HomeContent() {
                 return (
                   <StaggerItem key={service.id} index={idx} stepMs={105} className={colClass}>
                     <SpotlightCard
-                      className={`bento-card flex h-full flex-col justify-between p-6 ${
+                      className={`bento-card group flex h-full flex-col justify-between p-6 ${
                         isLead ? "bg-surface-2/60" : ""
                       }`}
                     >
                       <article>
                         <div className="mb-6 flex items-center justify-between font-mono text-xs text-muted tabular-nums">
-                          <span>{String(idx + 1).padStart(2, "0")}</span>
+                          <span className="transition-colors duration-200 group-hover:text-accent">{String(idx + 1).padStart(2, "0")}</span>
                           {isLead ? (
                             <span className="text-accent">Lead discipline</span>
                           ) : null}
                         </div>
                         <h3
-                          className={`font-display text-fg ${
+                          className={`font-display text-fg transition-transform duration-200 group-hover:translate-x-1 ${
                             isLead ? "text-2xl sm:text-3xl" : "text-xl"
                           }`}
                         >
@@ -152,12 +153,12 @@ async function HomeContent() {
               <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
                 {data.processSteps.map((step, idx) => (
                   <StaggerItem key={step.id} index={idx} stepMs={110} className="h-full">
-                    <SpotlightCard className="bento-card relative z-10 h-full p-6">
+                    <SpotlightCard className="bento-card group relative z-10 h-full p-6">
                       <article>
-                        <span className="inline-flex h-6 items-center rounded-md border border-border bg-bg px-2 font-mono text-xs text-accent tabular-nums">
+                        <span className="inline-flex h-6 items-center rounded-md border border-border bg-bg px-2 font-mono text-xs text-accent tabular-nums transition-transform duration-200 group-hover:scale-110 group-hover:border-accent/60">
                           {step.stepNumber}
                         </span>
-                        <h3 className="mt-4 font-display text-lg text-fg">{step.title}</h3>
+                        <h3 className="mt-4 font-display text-lg text-fg transition-transform duration-200 group-hover:translate-x-0.5">{step.title}</h3>
                         <p className="mt-2 text-sm leading-relaxed text-fg-secondary">
                           {step.description}
                         </p>
@@ -220,7 +221,7 @@ async function HomeContent() {
 
           <div className="grid gap-4 lg:grid-cols-12">
             {hasBio ? (
-              <div className="bento-card flex flex-col justify-between p-6 lg:col-span-5">
+              <SpotlightCard className="bento-card flex flex-col justify-between p-6 lg:col-span-5">
                 <div>
                   <h3 className="font-display text-xl text-fg">Background</h3>
                   <p className="mt-3 text-sm leading-relaxed text-fg-secondary">
@@ -232,11 +233,11 @@ async function HomeContent() {
                     {settings.location}
                   </p>
                 ) : null}
-              </div>
+              </SpotlightCard>
             ) : null}
 
             {hasSkills ? (
-              <div className={`bento-card p-6 ${hasBio ? "lg:col-span-7" : "lg:col-span-12"}`}>
+              <SpotlightCard className={`bento-card p-6 ${hasBio ? "lg:col-span-7" : "lg:col-span-12"}`}>
                 <h3 className="font-display text-xl text-fg">Tools</h3>
                 <div className="mt-4 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
                   {Array.from(skillGroups.entries()).map(([group, list]) => (
@@ -244,8 +245,8 @@ async function HomeContent() {
                       <p className="text-xs text-muted">{group}</p>
                       <ul className="space-y-1.5 text-sm text-fg-secondary">
                         {list.map((skill, sIdx) => (
-                          <li key={skill.id}>
-                            <StaggerItem index={sIdx} stepMs={45}>
+                          <li key={skill.id} className="transition-transform duration-150 hover:translate-x-1 hover:text-fg">
+                            <StaggerItem index={sIdx} stepMs={60}>
                               {skill.name}
                             </StaggerItem>
                           </li>
@@ -254,7 +255,7 @@ async function HomeContent() {
                     </div>
                   ))}
                 </div>
-              </div>
+              </SpotlightCard>
             ) : null}
 
             {(() => {
@@ -265,7 +266,7 @@ async function HomeContent() {
               return (
                 <>
                   {hasEdu ? (
-                    <div
+                    <SpotlightCard
                       className={`bento-card-sm p-6 ${
                         bothHalf ? "md:col-span-1 lg:col-span-6" : "lg:col-span-12"
                       }`}
@@ -297,11 +298,11 @@ async function HomeContent() {
                           </div>
                         ))}
                       </div>
-                    </div>
+                    </SpotlightCard>
                   ) : null}
 
                   {hasCerts ? (
-                    <div
+                    <SpotlightCard
                       className={`bento-card-sm p-6 ${
                         bothHalf ? "md:col-span-1 lg:col-span-6" : "lg:col-span-12"
                       }`}
@@ -346,7 +347,7 @@ async function HomeContent() {
                           </div>
                         ))}
                       </div>
-                    </div>
+                    </SpotlightCard>
                   ) : null}
                   {hero?.cvButtonVisible && settings?.cvUrl ? (
                     <div className="flex justify-center pt-2 lg:col-span-12">
@@ -469,7 +470,7 @@ async function HomeContent() {
               </div>
             </div>
 
-            <div className="bento-card p-6 sm:p-8 lg:col-span-7">
+            <SpotlightCard className="bento-card p-6 sm:p-8 lg:col-span-7">
               {(() => {
                 const contactSection = sections.find((s) => s.key === "contact");
                 const cfg = parseContactConfig(contactSection?.subheading);
@@ -484,7 +485,7 @@ async function HomeContent() {
                   />
                 );
               })()}
-            </div>
+            </SpotlightCard>
           </div>
         </section>
         </Reveal>
@@ -495,6 +496,7 @@ async function HomeContent() {
   return (
     <>
       <ScrollProgressBar />
+      <CustomCursor />
       <HashScroll />
       <SiteHeader
         logoText={settings?.logoText || siteName}

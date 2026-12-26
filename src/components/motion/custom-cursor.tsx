@@ -5,12 +5,11 @@ import { useEffect, useRef, useState } from "react";
 type CursorMode = "default" | "interactive" | "play" | "view";
 
 /**
- * Zero-lag desktop-only (pointer: fine) studio cursor follower.
- * Center dot tracks 1:1 with mouse; ring follows smoothly without React re-renders per pixel.
+ * Zero-delay desktop-only (pointer: fine) precision studio cursor.
+ * Tracks 1:1 with the OS pointer (no laggy lerp, no muddy glow).
  */
 export function CustomCursor() {
-  const ringRef = useRef<HTMLDivElement>(null);
-  const dotRef = useRef<HTMLDivElement>(null);
+  const wrapRef = useRef<HTMLDivElement>(null);
   const modeRef = useRef<CursorMode>("default");
   const visibleRef = useRef(false);
   const [enabled, setEnabled] = useState(false);
@@ -24,33 +23,12 @@ export function CustomCursor() {
 
     const enableId = window.requestAnimationFrame(() => setEnabled(true));
 
-    let mouseX = -100;
-    let mouseY = -100;
-    let ringX = -100;
-    let ringY = -100;
-    let rafId = 0;
-
-    const tick = () => {
-      ringX += (mouseX - ringX) * 0.36;
-      ringY += (mouseY - ringY) * 0.36;
-
-      if (ringRef.current) {
-        ringRef.current.style.transform = `translate3d(${ringX}px, ${ringY}px, 0) translate(-50%, -50%)`;
-      }
-      rafId = window.requestAnimationFrame(tick);
-    };
-
     const onMove = (e: MouseEvent) => {
-      mouseX = e.clientX;
-      mouseY = e.clientY;
-
-      if (dotRef.current) {
-        dotRef.current.style.transform = `translate3d(${mouseX}px, ${mouseY}px, 0) translate(-50%, -50%)`;
+      if (wrapRef.current) {
+        wrapRef.current.style.transform = `translate3d(${e.clientX}px, ${e.clientY}px, 0)`;
       }
       if (!visibleRef.current) {
         visibleRef.current = true;
-        ringX = mouseX;
-        ringY = mouseY;
         setVisible(true);
       }
 
@@ -75,13 +53,11 @@ export function CustomCursor() {
       setVisible(false);
     };
 
-    rafId = window.requestAnimationFrame(tick);
     window.addEventListener("mousemove", onMove, { passive: true });
     document.addEventListener("mouseleave", onLeave);
 
     return () => {
       window.cancelAnimationFrame(enableId);
-      window.cancelAnimationFrame(rafId);
       window.removeEventListener("mousemove", onMove);
       document.removeEventListener("mouseleave", onLeave);
     };
@@ -99,40 +75,32 @@ export function CustomCursor() {
         visible ? "opacity-100" : "opacity-0"
       }`}
     >
-      {/* Trailing Ring / Contextual Pill */}
       <div
-        ref={ringRef}
+        ref={wrapRef}
         className="fixed top-0 left-0 will-change-transform"
-        style={{ transform: "translate3d(-100px, -100px, 0) translate(-50%, -50%)" }}
+        style={{ transform: "translate3d(-100px, -100px, 0)" }}
       >
         <div
-          className={`flex items-center justify-center rounded-full border transition-[width,height,background-color,border-color,transform] duration-150 ease-out ${
+          className={`-translate-x-1/2 -translate-y-1/2 flex items-center justify-center rounded-full border transition-[width,height,background-color,border-color,transform] duration-150 ease-out ${
             isPill
-              ? "h-9 w-20 border-accent bg-accent text-accent-fg shadow-md shadow-accent/20"
+              ? "h-8 w-20 border-fg/20 bg-fg text-bg"
               : isInteractive
-                ? "h-10 w-10 border-accent bg-accent/15 scale-110"
-                : "h-7 w-7 border-accent/65 bg-transparent"
+                ? "h-9 w-9 border-accent bg-accent/10 scale-110"
+                : "h-6 w-6 border-fg/55 bg-transparent"
           }`}
         >
           {isPill ? (
-            <span className="font-mono text-[11px] font-semibold tracking-wider">
+            <span className="font-mono text-[10px] font-semibold tracking-wider">
               {mode === "play" ? "PLAY ▶" : "VIEW ↗"}
             </span>
-          ) : null}
+          ) : (
+            <span
+              className={`h-1 w-1 rounded-full transition-transform duration-150 ${
+                isInteractive ? "scale-125 bg-accent" : "scale-100 bg-fg"
+              }`}
+            />
+          )}
         </div>
-      </div>
-
-      {/* 1:1 Instant Center Dot */}
-      <div
-        ref={dotRef}
-        className="fixed top-0 left-0 will-change-transform"
-        style={{ transform: "translate3d(-100px, -100px, 0) translate(-50%, -50%)" }}
-      >
-        <div
-          className={`h-1.5 w-1.5 rounded-full bg-accent transition-transform duration-150 ${
-            isPill ? "scale-0" : isInteractive ? "scale-125" : "scale-100"
-          }`}
-        />
       </div>
     </div>
   );

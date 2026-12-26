@@ -158,14 +158,11 @@ function HoverThumbPreview({
   isVideo: boolean;
 }) {
   return (
-    <div className="relative aspect-[16/10] w-full overflow-hidden border-b border-border">
+    <div
+      data-cursor={isVideo ? "play" : "view"}
+      className="relative aspect-[16/10] w-full overflow-hidden border-b border-border"
+    >
       <DisciplinePreview project={project} />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute right-3 bottom-3 inline-flex translate-y-1.5 items-center gap-1 rounded-full border border-white/15 bg-bg/85 px-2.5 py-1 font-mono text-[11px] text-fg opacity-0 backdrop-blur-md transition-[opacity,transform] duration-200 ease-out group-hover:translate-y-0 group-hover:opacity-100"
-      >
-        {isVideo ? "Play ▶" : "View ↗"}
-      </div>
     </div>
   );
 }

@@ -8,7 +8,7 @@ interface SpotlightCardProps {
 }
 
 /**
- * Bento card with a crisp 1px #2dd4bf hairline border highlight on hover (desktop pointer: fine).
+ * Studio card with crisp 1px specular border highlight + responsive 3D perspective tilt.
  */
 export function SpotlightCard({ children, className = "" }: SpotlightCardProps) {
   const ref = useRef<HTMLDivElement>(null);
@@ -19,14 +19,29 @@ export function SpotlightCard({ children, className = "" }: SpotlightCardProps) 
     const el = ref.current;
     if (!el) return;
     const rect = el.getBoundingClientRect();
-    el.style.setProperty("--mx", `${e.clientX - rect.left}px`);
-    el.style.setProperty("--my", `${e.clientY - rect.top}px`);
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+    el.style.setProperty("--mx", `${x}px`);
+    el.style.setProperty("--my", `${y}px`);
+
+    const px = x / rect.width - 0.5;
+    const py = y / rect.height - 0.5;
+    const rotateY = (px * 5.5).toFixed(2);
+    const rotateX = (-py * 5.5).toFixed(2);
+    el.style.transform = `perspective(900px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-4px)`;
+  }
+
+  function handleMouseLeave() {
+    const el = ref.current;
+    if (!el) return;
+    el.style.transform = "";
   }
 
   return (
     <div
       ref={ref}
       onMouseMove={handleMouseMove}
+      onMouseLeave={handleMouseLeave}
       className={`studio-spotlight-card ${className}`}
     >
       {children}
