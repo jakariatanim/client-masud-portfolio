@@ -9,7 +9,6 @@ import { FaqAccordion } from "@/components/faq-accordion";
 import { ContactForm } from "@/components/contact-form";
 import { HashScroll } from "@/components/hash-scroll";
 import { ScrollProgressBar } from "@/components/motion/scroll-progress";
-import { CustomCursor } from "@/components/motion/custom-cursor";
 import { Reveal, StaggerItem, WordReveal } from "@/components/motion/reveal";
 import { SpotlightCard } from "@/components/motion/spotlight-card";
 import { MagneticWrap } from "@/components/motion/magnetic-button";
@@ -496,7 +495,6 @@ async function HomeContent() {
   return (
     <>
       <ScrollProgressBar />
-      <CustomCursor />
       <HashScroll />
       <SiteHeader
         logoText={settings?.logoText || siteName}
