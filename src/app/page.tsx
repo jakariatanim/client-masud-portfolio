@@ -488,6 +488,7 @@ async function HomeContent() {
           const isFull = hero.showreelVisible && frame.aspect === "full";
           const isPortrait = frame.aspect === "portrait";
           const isShort = frame.aspect === "short";
+          const isFree = frame.aspect === "free";
           const heightPx = isShort ? Math.min(frame.height, 280) : frame.height;
 
           return (
@@ -586,15 +587,26 @@ async function HomeContent() {
                     <HeroParallax maxOffset={14}>
                       <div
                         className={`relative overflow-hidden ${
-                          isPortrait ? "mx-auto max-w-[400px] lg:ml-auto lg:mr-0" : "w-full"
+                          isFree
+                            ? "mx-auto flex items-center justify-center lg:ml-auto lg:mr-0"
+                            : isPortrait
+                              ? "mx-auto max-w-[400px] lg:ml-auto lg:mr-0"
+                              : "w-full"
                         }`}
-                        style={{ height: `clamp(240px, 52vw, ${heightPx}px)` }}
+                        style={{
+                          height: isFree ? "auto" : `clamp(240px, 52vw, ${heightPx}px)`,
+                          maxHeight: isFree ? `clamp(280px, 60vw, ${heightPx}px)` : undefined,
+                        }}
                       >
                         {/* eslint-disable-next-line @next/next/no-img-element */}
                         <img
                           src={imgSrc}
                           alt={siteName}
-                          className="h-full w-full object-cover"
+                          className={
+                            isFree
+                              ? "max-h-full w-auto max-w-full object-contain"
+                              : "h-full w-full object-cover"
+                          }
                           style={{
                             objectPosition: `${frame.x}% ${frame.y}%`,
                             transform: `scale(${frame.scale})`,

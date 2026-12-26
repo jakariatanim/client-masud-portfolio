@@ -1,4 +1,4 @@
-export type HeroLayoutMode = "portrait" | "wide" | "short" | "full";
+export type HeroLayoutMode = "portrait" | "wide" | "short" | "full" | "free";
 
 export interface HeroImageFrame {
   x: number; // 0..100 (%)
@@ -31,7 +31,8 @@ export function parseHeroFrame(raw: unknown): HeroImageFrame {
     const aspect: HeroLayoutMode =
       parsed.aspect === "wide" ||
       parsed.aspect === "short" ||
-      parsed.aspect === "full"
+      parsed.aspect === "full" ||
+      parsed.aspect === "free"
         ? parsed.aspect
         : "portrait";
     return {
@@ -43,7 +44,7 @@ export function parseHeroFrame(raw: unknown): HeroImageFrame {
           : 1,
       height:
         typeof parsed.height === "number"
-          ? clamp(Math.round(parsed.height), 220, 620)
+          ? clamp(Math.round(parsed.height), 220, 760)
           : 440,
       aspect,
       softFade: parsed.softFade !== false,

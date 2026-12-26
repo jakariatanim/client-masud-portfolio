@@ -899,6 +899,7 @@ export function VisualEditor({ username }: { username: string }) {
       const heroFrame = parseHeroFrame(data.hero.showreelDuration);
       const isFullHero = heroFrame.aspect === "full";
       const isPortraitHero = heroFrame.aspect === "portrait";
+      const isFreeHero = heroFrame.aspect === "free";
       const imgSrc = String(data.hero.avatarUrl || "/demo-hero.jpg");
       const updateHeroFrame = (next: HeroImageFrame) => {
         setData((prev) => ({
@@ -1064,7 +1065,9 @@ export function VisualEditor({ username }: { username: string }) {
                       src={imgSrc}
                       alt="Hero visual"
                       draggable={false}
-                      className="h-full w-full object-cover pointer-events-none"
+                      className={`h-full w-full pointer-events-none ${
+                        isFreeHero ? "object-contain" : "object-cover"
+                      }`}
                       style={{
                         objectPosition: `${heroFrame.x}% ${heroFrame.y}%`,
                         transform: `scale(${heroFrame.scale})`,
@@ -2457,6 +2460,17 @@ export function VisualEditor({ username }: { username: string }) {
                       }`}
                     >
                       Full Hero
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setFrame({ ...frame, aspect: "free", height: 560, scale: 1 })}
+                      className={`col-span-2 h-8 rounded-lg border text-xs cursor-pointer ${
+                        frame.aspect === "free"
+                          ? "border-accent bg-accent-soft text-accent"
+                          : "border-border bg-bg text-muted"
+                      }`}
+                    >
+                      Free Size / Full Body (No crop)
                     </button>
                   </div>
                   <div className="space-y-1.5">
