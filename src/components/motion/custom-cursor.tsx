@@ -5,12 +5,14 @@ import { useEffect, useRef, useState } from "react";
 type CursorMode = "default" | "interactive" | "play" | "view";
 
 /**
- * Desktop-only (pointer: fine) smooth-lerp studio cursor with contextual
- * ring scaling and PLAY / VIEW pill states over project cards.
+ * Zero-lag desktop-only (pointer: fine) studio cursor follower.
+ * Center dot tracks 1:1 with mouse; ring follows smoothly without React re-renders per pixel.
  */
 export function CustomCursor() {
   const ringRef = useRef<HTMLDivElement>(null);
   const dotRef = useRef<HTMLDivElement>(null);
+  const modeRef = useRef<CursorMode>("default");
+  const visibleRef = useRef(false);
   const [enabled, setEnabled] = useState(false);
   const [visible, setVisible] = useState(false);
   const [mode, setMode] = useState<CursorMode>("default");
@@ -29,14 +31,11 @@ export function CustomCursor() {
     let rafId = 0;
 
     const tick = () => {
-      ringX += (mouseX - ringX) * 0.18;
-      ringY += (mouseY - ringY) * 0.18;
+      ringX += (mouseX - ringX) * 0.36;
+      ringY += (mouseY - ringY) * 0.36;
 
       if (ringRef.current) {
-        ringRef.current.style.transform = `translate3d(${ringX}px, ${ringY}px, 0)`;
-      }
-      if (dotRef.current) {
-        dotRef.current.style.transform = `translate3d(${mouseX}px, ${mouseY}px, 0)`;
+        ringRef.current.style.transform = `translate3d(${ringX}px, ${ringY}px, 0) translate(-50%, -50%)`;
       }
       rafId = window.requestAnimationFrame(tick);
     };
@@ -44,21 +43,37 @@ export function CustomCursor() {
     const onMove = (e: MouseEvent) => {
       mouseX = e.clientX;
       mouseY = e.clientY;
-      setVisible(true);
+
+      if (dotRef.current) {
+        dotRef.current.style.transform = `translate3d(${mouseX}px, ${mouseY}px, 0) translate(-50%, -50%)`;
+      }
+      if (!visibleRef.current) {
+        visibleRef.current = true;
+        ringX = mouseX;
+        ringY = mouseY;
+        setVisible(true);
+      }
 
       const target = e.target as HTMLElement | null;
       const cursorEl = target?.closest("[data-cursor]");
       const cursorVal = cursorEl?.getAttribute("data-cursor");
+      let nextMode: CursorMode = "default";
       if (cursorVal === "play" || cursorVal === "view") {
-        setMode(cursorVal);
+        nextMode = cursorVal;
       } else if (target?.closest("a, button, summary, input, select, textarea")) {
-        setMode("interactive");
-      } else {
-        setMode("default");
+        nextMode = "interactive";
+      }
+
+      if (nextMode !== modeRef.current) {
+        modeRef.current = nextMode;
+        setMode(nextMode);
       }
     };
 
-    const onLeave = () => setVisible(false);
+    const onLeave = () => {
+      visibleRef.current = false;
+      setVisible(false);
+    };
 
     rafId = window.requestAnimationFrame(tick);
     window.addEventListener("mousemove", onMove, { passive: true });
@@ -80,22 +95,23 @@ export function CustomCursor() {
   return (
     <div
       aria-hidden="true"
-      className={`pointer-events-none fixed inset-0 z-[70] transition-opacity duration-200 ${
+      className={`pointer-events-none fixed inset-0 z-[70] transition-opacity duration-150 ${
         visible ? "opacity-100" : "opacity-0"
       }`}
     >
       {/* Trailing Ring / Contextual Pill */}
       <div
         ref={ringRef}
-        className="fixed top-0 left-0 -translate-x-1/2 -translate-y-1/2 will-change-transform"
+        className="fixed top-0 left-0 will-change-transform"
+        style={{ transform: "translate3d(-100px, -100px, 0) translate(-50%, -50%)" }}
       >
         <div
-          className={`flex items-center justify-center rounded-full border transition-all duration-200 ease-out ${
+          className={`flex items-center justify-center rounded-full border transition-[width,height,background-color,border-color,transform] duration-150 ease-out ${
             isPill
-              ? "h-10 w-20 border-accent bg-accent text-accent-fg shadow-lg shadow-accent/20"
+              ? "h-9 w-20 border-accent bg-accent text-accent-fg shadow-md shadow-accent/20"
               : isInteractive
-                ? "h-11 w-11 border-accent bg-accent/15 scale-110"
-                : "h-8 w-8 border-accent/65 bg-transparent"
+                ? "h-10 w-10 border-accent bg-accent/15 scale-110"
+                : "h-7 w-7 border-accent/65 bg-transparent"
           }`}
         >
           {isPill ? (
@@ -106,10 +122,11 @@ export function CustomCursor() {
         </div>
       </div>
 
-      {/* Crisp Center Dot */}
+      {/* 1:1 Instant Center Dot */}
       <div
         ref={dotRef}
-        className="fixed top-0 left-0 -translate-x-1/2 -translate-y-1/2 will-change-transform"
+        className="fixed top-0 left-0 will-change-transform"
+        style={{ transform: "translate3d(-100px, -100px, 0) translate(-50%, -50%)" }}
       >
         <div
           className={`h-1.5 w-1.5 rounded-full bg-accent transition-transform duration-150 ${

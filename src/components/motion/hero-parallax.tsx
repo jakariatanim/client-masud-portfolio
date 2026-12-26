@@ -9,12 +9,12 @@ interface HeroParallaxProps {
 }
 
 /**
- * Noticeable depth parallax + gentle 3D tilt + ambient Teal glow on Hero visual (desktop pointer: fine).
+ * Smooth depth parallax on Hero visual for desktop (pointer: fine) without altering background blend.
  */
 export function HeroParallax({
   children,
   className = "",
-  maxOffset = 14,
+  maxOffset = 8,
 }: HeroParallaxProps) {
   const innerRef = useRef<HTMLDivElement>(null);
 
@@ -28,30 +28,24 @@ export function HeroParallax({
     const py = (e.clientY - rect.top) / rect.height - 0.5;
     const dx = (-px * 2 * maxOffset).toFixed(2);
     const dy = (-py * 2 * maxOffset).toFixed(2);
-    const rotY = (px * 6).toFixed(2);
-    const rotX = (-py * 6).toFixed(2);
-    el.style.transform = `perspective(1000px) translate3d(${dx}px, ${dy}px, 0) rotateX(${rotX}deg) rotateY(${rotY}deg)`;
+    el.style.transform = `translate3d(${dx}px, ${dy}px, 0)`;
   }
 
   function handleMouseLeave() {
     const el = innerRef.current;
     if (!el) return;
-    el.style.transform = "perspective(1000px) translate3d(0, 0, 0) rotateX(0deg) rotateY(0deg)";
+    el.style.transform = "translate3d(0, 0, 0)";
   }
 
   return (
     <div
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
-      className={`relative ${className}`}
+      className={className}
     >
       <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -inset-6 -z-10 rounded-full bg-accent/12 blur-3xl"
-      />
-      <div
         ref={innerRef}
-        className="h-full w-full transition-transform duration-300 ease-out will-change-transform"
+        className="h-full w-full transition-transform duration-200 ease-out will-change-transform"
       >
         {children}
       </div>
