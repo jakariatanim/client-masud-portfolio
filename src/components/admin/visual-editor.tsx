@@ -1058,21 +1058,31 @@ export function VisualEditor({ username }: { username: string }) {
                       dragRef.current = null;
                     }}
                     className="relative w-full overflow-hidden cursor-grab active:cursor-grabbing"
-                    style={{ height: `${heroFrame.height}px` }}
+                    style={
+                      isFreeHero
+                        ? { maxHeight: `${heroFrame.height}px` }
+                        : { height: `${heroFrame.height}px` }
+                    }
                   >
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
                       src={imgSrc}
                       alt="Hero visual"
                       draggable={false}
-                      className={`h-full w-full pointer-events-none ${
-                        isFreeHero ? "object-contain" : "object-cover"
-                      }`}
-                      style={{
-                        objectPosition: `${heroFrame.x}% ${heroFrame.y}%`,
-                        transform: `scale(${heroFrame.scale})`,
-                        transformOrigin: `${heroFrame.x}% ${heroFrame.y}%`,
-                      }}
+                      className={
+                        isFreeHero
+                          ? "mx-auto h-auto w-auto max-w-full object-contain pointer-events-none"
+                          : "h-full w-full object-cover pointer-events-none"
+                      }
+                      style={
+                        isFreeHero
+                          ? { maxHeight: `${heroFrame.height}px` }
+                          : {
+                              objectPosition: `${heroFrame.x}% ${heroFrame.y}%`,
+                              transform: `scale(${heroFrame.scale})`,
+                              transformOrigin: `${heroFrame.x}% ${heroFrame.y}%`,
+                            }
+                      }
                     />
                     {heroFrame.softFade ? (
                       <div

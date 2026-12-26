@@ -593,10 +593,11 @@ async function HomeContent() {
                               ? "mx-auto max-w-[400px] lg:ml-auto lg:mr-0"
                               : "w-full"
                         }`}
-                        style={{
-                          height: isFree ? "auto" : `clamp(240px, 52vw, ${heightPx}px)`,
-                          maxHeight: isFree ? `clamp(280px, 60vw, ${heightPx}px)` : undefined,
-                        }}
+                        style={
+                          isFree
+                            ? undefined
+                            : { height: `clamp(240px, 52vw, ${heightPx}px)` }
+                        }
                       >
                         {/* eslint-disable-next-line @next/next/no-img-element */}
                         <img
@@ -604,14 +605,20 @@ async function HomeContent() {
                           alt={siteName}
                           className={
                             isFree
-                              ? "max-h-full w-auto max-w-full object-contain"
+                              ? "h-auto w-auto max-w-full object-contain"
                               : "h-full w-full object-cover"
                           }
-                          style={{
-                            objectPosition: `${frame.x}% ${frame.y}%`,
-                            transform: `scale(${frame.scale})`,
-                            transformOrigin: `${frame.x}% ${frame.y}%`,
-                          }}
+                          style={
+                            isFree
+                              ? {
+                                  maxHeight: `clamp(300px, 62vw, ${heightPx}px)`,
+                                }
+                              : {
+                                  objectPosition: `${frame.x}% ${frame.y}%`,
+                                  transform: `scale(${frame.scale})`,
+                                  transformOrigin: `${frame.x}% ${frame.y}%`,
+                                }
+                          }
                         />
                         {frame.softFade ? (
                           <div
