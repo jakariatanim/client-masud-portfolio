@@ -347,6 +347,102 @@ h3, h4 {
   animation: studio-enter 340ms var(--ease-studio) both;
 }
 
+/* Role rotator & tab panel enter */
+@keyframes studio-role-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.studio-role-in {
+  display: inline-block;
+  animation: studio-role-in 260ms var(--ease-studio) both;
+}
+
+/* Infinite marquee (Site 1 & Site 3) */
+@keyframes studio-marquee-left {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-50%, 0, 0); }
+}
+
+@keyframes studio-marquee-right {
+  from { transform: translate3d(-50%, 0, 0); }
+  to { transform: translate3d(0, 0, 0); }
+}
+
+.studio-marquee-mask {
+  -webkit-mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+  mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+}
+
+.studio-marquee-track {
+  animation: studio-marquee-left 32s linear infinite;
+  will-change: transform;
+}
+
+.studio-marquee-track-reverse {
+  animation: studio-marquee-right 36s linear infinite;
+  will-change: transform;
+}
+
+.studio-marquee-mask:hover .studio-marquee-track,
+.studio-marquee-mask:hover .studio-marquee-track-reverse {
+  animation-play-state: paused;
+}
+
+/* Minimal audio-waveform bars (Site 2) */
+@keyframes studio-wave {
+  0%, 100% { transform: scaleY(0.35); }
+  50% { transform: scaleY(1); }
+}
+
+.studio-wave-bar {
+  transform-origin: bottom;
+  animation: studio-wave 1.1s ease-in-out infinite;
+  will-change: transform;
+}
+
+/* Corner-bracket section eyebrow (Site 2) */
+.studio-eyebrow {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 10px;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.studio-eyebrow::before,
+.studio-eyebrow::after {
+  content: "";
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  border-color: rgba(45, 212, 191, 0.55);
+}
+
+.studio-eyebrow::before {
+  top: 0;
+  left: 0;
+  border-top: 1px solid;
+  border-left: 1px solid;
+}
+
+.studio-eyebrow::after {
+  bottom: 0;
+  right: 0;
+  border-bottom: 1px solid;
+  border-right: 1px solid;
+}
+
 /* Fluid section rhythm across mobile, tablet, desktop */
 .studio-section {
   padding-block: clamp(3rem, 6vw, 5.5rem);

@@ -235,6 +235,7 @@ export function PortfolioSection({
       <div className="mb-8 flex flex-col gap-6">
         <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
           <div>
+            <span className="studio-eyebrow mb-3">Selected Work</span>
             <h2 className="font-display text-3xl text-fg sm:text-4xl">
               {heading}
             </h2>
@@ -403,7 +404,7 @@ export function PortfolioSection({
             );
             return (
               <StaggerItem key={project.id} index={idx} stepMs={90} className="h-full">
-                <SpotlightCard className="bento-card group flex h-full flex-col overflow-hidden transition-[border-color,transform] duration-200 hover:-translate-y-0.5 hover:border-accent/60">
+                <SpotlightCard tilt className="bento-card group flex h-full flex-col overflow-hidden transition-[border-color,transform] duration-200 hover:-translate-y-0.5 hover:border-accent/60">
                   <button
                     type="button"
                     onClick={() => setActiveProject(project)}

@@ -15,6 +15,10 @@ import { SpotlightCard } from "@/components/motion/spotlight-card";
 import { MagneticWrap } from "@/components/motion/magnetic-button";
 import { HeroParallax } from "@/components/motion/hero-parallax";
 import { ProcessTrack } from "@/components/motion/process-track";
+import { RoleRotator } from "@/components/motion/role-rotator";
+import { StudioTicker, ToolsMarquee } from "@/components/motion/marquee-strip";
+import { InteractiveServices } from "@/components/motion/interactive-services";
+import { CopyEmailButton } from "@/components/copy-email-button";
 import { parseHeroFrame } from "@/lib/hero-frame";
 import { parseContactConfig } from "@/lib/contact-config";
 
@@ -72,7 +76,10 @@ async function HomeContent() {
         <Reveal>
           <section id="services" className="studio-section scroll-mt-20 border-t border-border">
             <div className="mb-8 flex flex-col gap-2 md:flex-row md:items-end md:justify-between">
-              <h2 className="font-display text-3xl text-fg sm:text-4xl">{heading}</h2>
+              <div>
+                <span className="studio-eyebrow mb-3">Core Services</span>
+                <h2 className="font-display text-3xl text-fg sm:text-4xl">{heading}</h2>
+              </div>
               {subheading ? (
                 <p className="max-w-[46ch] text-sm text-muted">
                   {stripTrailingPeriod(subheading)}
@@ -80,43 +87,7 @@ async function HomeContent() {
               ) : null}
             </div>
 
-            {/* Asymmetric bento: lead discipline gets wider focus */}
-            <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-12">
-              {data.services.map((service, idx) => {
-                const isLead = service.isLead;
-                const colClass = isLead
-                  ? "md:col-span-2 lg:col-span-6"
-                  : "md:col-span-1 lg:col-span-3";
-                return (
-                  <StaggerItem key={service.id} index={idx} stepMs={105} className={colClass}>
-                    <SpotlightCard
-                      className={`bento-card group flex h-full flex-col justify-between p-6 ${
-                        isLead ? "bg-surface-2/60" : ""
-                      }`}
-                    >
-                      <article>
-                        <div className="mb-6 flex items-center justify-between font-mono text-xs text-muted tabular-nums">
-                          <span className="transition-colors duration-200 group-hover:text-accent">{String(idx + 1).padStart(2, "0")}</span>
-                          {isLead ? (
-                            <span className="text-accent">Lead discipline</span>
-                          ) : null}
-                        </div>
-                        <h3
-                          className={`font-display text-fg transition-transform duration-200 group-hover:translate-x-1 ${
-                            isLead ? "text-2xl sm:text-3xl" : "text-xl"
-                          }`}
-                        >
-                          {service.title}
-                        </h3>
-                        <p className="mt-2.5 max-w-[48ch] text-sm leading-relaxed text-fg-secondary">
-                          {service.shortDescription || service.description}
-                        </p>
-                      </article>
-                    </SpotlightCard>
-                  </StaggerItem>
-                );
-              })}
-            </div>
+            <InteractiveServices services={data.services} />
           </section>
         </Reveal>
       );
@@ -142,7 +113,10 @@ async function HomeContent() {
         <Reveal>
           <section id="process" className="studio-section scroll-mt-20 border-t border-border">
             <div className="mb-8 flex flex-col gap-2 md:flex-row md:items-end md:justify-between">
-              <h2 className="font-display text-3xl text-fg sm:text-4xl">{heading}</h2>
+              <div>
+                <span className="studio-eyebrow mb-3">Workflow</span>
+                <h2 className="font-display text-3xl text-fg sm:text-4xl">{heading}</h2>
+              </div>
               {subheading ? (
                 <p className="max-w-[46ch] text-sm text-muted">
                   {stripTrailingPeriod(subheading)}
@@ -211,7 +185,10 @@ async function HomeContent() {
         <Reveal>
           <section id="about" className="studio-section scroll-mt-20 border-t border-border">
           <div className="mb-8 flex flex-col gap-2 md:flex-row md:items-end md:justify-between">
-            <h2 className="font-display text-3xl text-fg sm:text-4xl">{heading}</h2>
+            <div>
+              <span className="studio-eyebrow mb-3">About &amp; Stack</span>
+              <h2 className="font-display text-3xl text-fg sm:text-4xl">{heading}</h2>
+            </div>
             {subheading ? (
               <p className="max-w-[46ch] text-sm text-muted">
                 {stripTrailingPeriod(subheading)}
@@ -254,6 +231,9 @@ async function HomeContent() {
                       </ul>
                     </div>
                   ))}
+                </div>
+                <div className="mt-6 border-t border-border pt-4">
+                  <ToolsMarquee tools={data.skills} />
                 </div>
               </SpotlightCard>
             ) : null}
@@ -377,6 +357,7 @@ async function HomeContent() {
         <Reveal>
           <section id="faq" className="studio-section scroll-mt-20 border-t border-border">
             <div className="mb-10 text-center">
+              <span className="studio-eyebrow mb-3">Questions</span>
               <h2 className="font-display text-3xl text-fg sm:text-4xl">{heading}</h2>
               {subheading ? (
                 <p className="mx-auto mt-2 max-w-[48ch] text-sm text-muted">
@@ -405,6 +386,7 @@ async function HomeContent() {
           <div className="grid gap-8 lg:grid-cols-12">
             <div className="flex flex-col justify-between gap-6 lg:col-span-5">
               <div>
+                <span className="studio-eyebrow mb-3">Contact</span>
                 <h2 className="font-display text-3xl text-fg sm:text-4xl">
                   {stripTrailingPeriod(heading)}
                 </h2>
@@ -428,12 +410,15 @@ async function HomeContent() {
 
               <div className="space-y-4 border-t border-border pt-6">
                 {publicEmail ? (
-                  <a
-                    href={`mailto:${publicEmail}`}
-                    className="block font-display text-lg text-fg transition-colors duration-150 hover:text-accent"
-                  >
-                    {publicEmail}
-                  </a>
+                  <div className="flex flex-wrap items-center gap-3">
+                    <a
+                      href={`mailto:${publicEmail}`}
+                      className="font-display text-lg text-fg transition-colors duration-150 hover:text-accent"
+                    >
+                      {publicEmail}
+                    </a>
+                    <CopyEmailButton email={publicEmail} />
+                  </div>
                 ) : null}
                 {(() => {
                   const rawWa = (settings?.whatsappNumber ?? "").replace(/[^\d]/g, "");
@@ -553,13 +538,16 @@ async function HomeContent() {
               <div className="relative z-10 grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
                 <div className={hero.showreelVisible && !isFull ? "lg:col-span-6" : "lg:col-span-8"}>
                   {hero.badgeVisible && hero.badgeText ? (
-                    <p
-                      className="studio-hero-fade mb-5 inline-flex items-center gap-2 text-xs text-muted"
+                    <div
+                      className="studio-hero-fade mb-5 flex flex-wrap items-center gap-3 text-xs text-muted"
                       style={{ "--hero-delay": "0ms" } as CSSProperties}
                     >
-                      <span className="studio-live-dot h-1.5 w-1.5 rounded-full bg-accent" aria-hidden="true" />
-                      <span>{stripTrailingPeriod(hero.badgeText)}</span>
-                    </p>
+                      <p className="inline-flex items-center gap-2">
+                        <span className="studio-live-dot h-1.5 w-1.5 rounded-full bg-accent" aria-hidden="true" />
+                        <span>{stripTrailingPeriod(hero.badgeText)}</span>
+                      </p>
+                      <RoleRotator roles={data.services.map((s) => s.title)} />
+                    </div>
                   ) : null}
 
                   <h1 className="font-display text-[clamp(2.25rem,5vw,3.75rem)] leading-[1.06] text-fg">
@@ -643,6 +631,16 @@ async function HomeContent() {
             </section>
           );
         })() : null}
+
+        <StudioTicker
+          items={[
+            ...data.services.map((s) => s.title),
+            "Reels & Shorts",
+            "Retention Cuts",
+            "Ad Creatives",
+            "Conversion Funnels",
+          ]}
+        />
 
         {sections.map((section) => {
           if (!section.isVisible) return null;
