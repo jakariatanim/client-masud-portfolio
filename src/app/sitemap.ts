@@ -2,11 +2,10 @@ import type { MetadataRoute } from "next";
 import { and, eq } from "drizzle-orm";
 import { db } from "@/db";
 import { projects } from "@/db/schema";
+import { getSiteBaseUrl } from "@/lib/site-url";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const baseUrl =
-    process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "") ||
-    "http://localhost:3000";
+  const baseUrl = getSiteBaseUrl();
 
   const publishedProjects = await db
     .select({ slug: projects.slug, updatedAt: projects.updatedAt })

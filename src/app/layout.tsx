@@ -4,6 +4,7 @@ import { Inter, JetBrains_Mono, Space_Grotesk } from "next/font/google";
 import { asc, eq } from "drizzle-orm";
 import { db } from "@/db";
 import { hero, services, siteSettings } from "@/db/schema";
+import { getSiteBaseUrl } from "@/lib/site-url";
 import "./globals.css";
 
 const spaceGrotesk = Space_Grotesk({
@@ -27,9 +28,7 @@ const jetbrainsMono = JetBrains_Mono({
 export async function generateMetadata(): Promise<Metadata> {
   "use cache";
   cacheTag("site-settings");
-  const baseUrl = new URL(
-    process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000",
-  );
+  const baseUrl = new URL(getSiteBaseUrl());
   let title = "Creative Portfolio — Video Editing, Graphic Design & Meta Marketing";
   let description =
     "Freelance portfolio showcasing Video Editing, Graphic Design, and Meta Marketing case studies.";
