@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { ArrowUpRight, LayoutGrid, List, Play, Search, X } from "lucide-react";
 import { extractYouTubeId, getYouTubeThumbnailUrl } from "@/lib/youtube";
 import { YouTubeFacade } from "./youtube-facade";
@@ -188,6 +189,17 @@ export function PortfolioSection({
   }>({ left: 0, top: 0, width: 0, height: 0, ready: false });
 
   useEffect(() => {
+    function onFilterEvent(e: Event) {
+      const slug = (e as CustomEvent<string>).detail;
+      if (typeof slug === "string" && slug) {
+        setActiveCategory(slug);
+      }
+    }
+    window.addEventListener("portfolio:filter", onFilterEvent);
+    return () => window.removeEventListener("portfolio:filter", onFilterEvent);
+  }, []);
+
+  useEffect(() => {
     const group = filterGroupRef.current;
     const btn = filterBtnRefs.current[activeCategory];
     const id = window.requestAnimationFrame(() => {
@@ -235,7 +247,7 @@ export function PortfolioSection({
       <div className="mb-8 flex flex-col gap-6">
         <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
           <div>
-            <span className="studio-eyebrow mb-3">Selected Work</span>
+            <span className="studio-eyebrow mb-3">Showcase</span>
             <h2 className="font-display text-3xl text-fg sm:text-4xl">
               {heading}
             </h2>
@@ -444,57 +456,60 @@ export function PortfolioSection({
         </div>
       )}
 
-      {/* Media-Only Lightbox Popup (Video or Image only, no text) */}
-      {activeProject ? (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-label={activeProject.title}
-          onClick={() => setActiveProject(null)}
-          className="studio-modal-backdrop fixed inset-0 z-50 flex items-center justify-center bg-black/85 p-3 backdrop-blur-sm sm:p-6"
-        >
-          <div
-            onClick={(e) => e.stopPropagation()}
-            className={`studio-modal-panel relative w-full ${
-              activeProject.youtubeUrl && extractYouTubeId(activeProject.youtubeUrl) && activeProject.format === "9:16"
-                ? "max-w-[360px]"
-                : "max-w-4xl"
-            }`}
-          >
-            <button
-              type="button"
+      {/* Media-Only Lightbox Popup mounted on document.body via portal */}
+      {activeProject && typeof document !== "undefined"
+        ? createPortal(
+            <div
+              role="dialog"
+              aria-modal="true"
+              aria-label={activeProject.title}
               onClick={() => setActiveProject(null)}
-              aria-label="Close preview"
-              className="absolute -top-12 right-0 inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/20 bg-black/70 text-white transition-colors duration-150 hover:border-accent hover:text-accent cursor-pointer sm:-right-12 sm:top-0"
+              className="studio-modal-backdrop fixed inset-0 z-50 flex items-center justify-center bg-black/85 p-4 backdrop-blur-sm sm:p-6"
             >
-              <X className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
-            </button>
+              <div
+                onClick={(e) => e.stopPropagation()}
+                className={`studio-modal-panel relative ${
+                  activeProject.youtubeUrl && extractYouTubeId(activeProject.youtubeUrl)
+                    ? activeProject.format === "9:16" || activeProject.youtubeUrl.includes("/shorts/")
+                      ? "w-full max-w-[360px]"
+                      : "w-full max-w-4xl"
+                    : "max-w-[90vw]"
+                }`}
+              >
+                <button
+                  type="button"
+                  onClick={() => setActiveProject(null)}
+                  aria-label="Close preview"
+                  className="absolute -top-11 right-0 z-10 inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/25 bg-black/80 text-white transition-colors duration-150 hover:border-accent hover:text-accent cursor-pointer sm:-right-11 sm:top-0"
+                >
+                  <X className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
+                </button>
 
-            {activeProject.youtubeUrl && extractYouTubeId(activeProject.youtubeUrl) ? (
-              <YouTubeFacade
-                url={activeProject.youtubeUrl}
-                title={activeProject.title}
-                aspectRatio={
-                  activeProject.format === "9:16" || activeProject.youtubeUrl.includes("/shorts/")
-                    ? "9:16"
-                    : "16:9"
-                }
-                duration={activeProject.duration}
-                autoPlay
-              />
-            ) : activeProject.coverUrl ? (
-              <div className="overflow-hidden rounded-xl border border-white/15 bg-black">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src={activeProject.coverUrl}
-                  alt={activeProject.coverAlt || activeProject.title}
-                  className="max-h-[85vh] w-full object-contain"
-                />
+                {activeProject.youtubeUrl && extractYouTubeId(activeProject.youtubeUrl) ? (
+                  <YouTubeFacade
+                    url={activeProject.youtubeUrl}
+                    title={activeProject.title}
+                    aspectRatio={
+                      activeProject.format === "9:16" || activeProject.youtubeUrl.includes("/shorts/")
+                        ? "9:16"
+                        : "16:9"
+                    }
+                    duration={activeProject.duration}
+                    autoPlay
+                  />
+                ) : activeProject.coverUrl ? (
+                  /* eslint-disable-next-line @next/next/no-img-element */
+                  <img
+                    src={activeProject.coverUrl}
+                    alt={activeProject.coverAlt || activeProject.title}
+                    className="block max-h-[85vh] max-w-full rounded-xl border border-white/15 object-contain"
+                  />
+                ) : null}
               </div>
-            ) : null}
-          </div>
-        </div>
-      ) : null}
+            </div>,
+            document.body,
+          )
+        : null}
     </section>
   );
 }

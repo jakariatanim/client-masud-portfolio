@@ -25,42 +25,50 @@ export function StudioTicker({ items }: { items: string[] }) {
   );
 }
 
+export interface ToolGroupRow {
+  group: string;
+  tools: { id: number; name: string }[];
+}
+
 /**
- * Site 1-inspired dual-row opposite-direction Tools Marquee with hover pause.
+ * 3 separate category-aligned marquee rows (Video Editing, Graphic Design, Meta Marketing)
+ * with no dots before tool names.
  */
-export function ToolsMarquee({ tools }: { tools: { id: number; name: string; groupLabel?: string }[] }) {
-  if (tools.length === 0) return null;
-  const mid = Math.ceil(tools.length / 2);
-  const rowA = tools.slice(0, mid);
-  const rowB = tools.length > 3 ? tools.slice(mid) : tools;
-  const trackA = [...rowA, ...rowA, ...rowA, ...rowA];
-  const trackB = [...rowB, ...rowB, ...rowB, ...rowB];
+export function ToolsMarquee({ groups }: { groups: ToolGroupRow[] }) {
+  const visibleGroups = groups.filter((g) => g.tools.length > 0);
+  if (visibleGroups.length === 0) return null;
 
   return (
-    <div className="studio-marquee-mask space-y-2.5 overflow-hidden py-1">
-      <div className="studio-marquee-track flex w-max gap-2.5">
-        {trackA.map((tool, i) => (
-          <span
-            key={`a-${tool.id}-${i}`}
-            className="inline-flex items-center gap-2 rounded-lg border border-border bg-bg px-3.5 py-2 text-xs text-fg-secondary transition-colors duration-150 hover:border-accent/60 hover:text-fg"
-          >
-            <span className="h-1.5 w-1.5 rounded-full bg-accent/70" aria-hidden="true" />
-            <span>{tool.name}</span>
-          </span>
-        ))}
-      </div>
+    <div className="space-y-4">
+      {visibleGroups.map((row, rowIdx) => {
+        const repeatCount = row.tools.length <= 3 ? 6 : 4;
+        const track = Array.from({ length: repeatCount }, () => row.tools).flat();
+        const isReverse = rowIdx % 2 === 1;
 
-      <div className="studio-marquee-track-reverse flex w-max gap-2.5">
-        {trackB.map((tool, i) => (
-          <span
-            key={`b-${tool.id}-${i}`}
-            className="inline-flex items-center gap-2 rounded-lg border border-border bg-bg px-3.5 py-2 text-xs text-fg-secondary transition-colors duration-150 hover:border-accent/60 hover:text-fg"
-          >
-            <span className="h-1.5 w-1.5 rounded-full bg-muted/60" aria-hidden="true" />
-            <span>{tool.name}</span>
-          </span>
-        ))}
-      </div>
+        return (
+          <div key={row.group} className="space-y-1.5">
+            <p className="font-mono text-[11px] tracking-wide text-muted uppercase">
+              {row.group}
+            </p>
+            <div className="studio-marquee-mask overflow-hidden py-0.5">
+              <div
+                className={`${
+                  isReverse ? "studio-marquee-track-reverse" : "studio-marquee-track"
+                } flex w-max gap-2.5`}
+              >
+                {track.map((tool, i) => (
+                  <span
+                    key={`${row.group}-${tool.id}-${i}`}
+                    className="inline-flex items-center rounded-lg border border-border bg-bg px-3.5 py-2 text-xs text-fg-secondary transition-colors duration-150 hover:border-accent/60 hover:text-fg"
+                  >
+                    {tool.name}
+                  </span>
+                ))}
+              </div>
+            </div>
+          </div>
+        );
+      })}
     </div>
   );
 }

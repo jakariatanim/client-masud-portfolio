@@ -28,7 +28,7 @@ export function SiteFooter({
         <MagneticWrap strength={4}>
           <a
             href="#contact"
-            className="bento-btn-primary studio-btn-shine group inline-flex h-24 w-24 shrink-0 flex-col items-center justify-center gap-1 rounded-full text-center text-[11px] font-medium leading-tight transition-transform duration-200 hover:scale-105"
+            className="bento-btn-primary studio-btn-shine group inline-flex h-24 w-24 shrink-0 flex-col items-center justify-center gap-1 !rounded-full text-center text-[11px] font-medium leading-tight transition-transform duration-200 hover:scale-105"
           >
             <span>Start a</span>
             <span className="inline-flex items-center gap-0.5">

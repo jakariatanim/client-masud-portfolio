@@ -80,13 +80,19 @@ export function InteractiveServices({ services }: { services: ServiceItem[] }) {
           </div>
 
           <div className="mt-8 flex flex-wrap items-center justify-between gap-3 border-t border-border pt-5">
-            <a
-              href="#work"
-              className="inline-flex items-center gap-1.5 font-mono text-xs text-accent transition-opacity duration-150 hover:opacity-80"
+            <button
+              type="button"
+              onClick={() => {
+                window.dispatchEvent(
+                  new CustomEvent("portfolio:filter", { detail: current.slug }),
+                );
+                document.getElementById("work")?.scrollIntoView({ behavior: "smooth" });
+              }}
+              className="inline-flex items-center gap-1.5 font-mono text-xs text-accent transition-opacity duration-150 hover:opacity-80 cursor-pointer"
             >
               View related work
               <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.5} aria-hidden="true" />
-            </a>
+            </button>
             <Link
               href="#contact"
               className="bento-btn-secondary studio-btn-shine inline-flex h-9 items-center px-3.5 text-xs"

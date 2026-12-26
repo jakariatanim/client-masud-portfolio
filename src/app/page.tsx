@@ -77,7 +77,7 @@ async function HomeContent() {
           <section id="services" className="studio-section scroll-mt-20 border-t border-border">
             <div className="mb-8 flex flex-col gap-2 md:flex-row md:items-end md:justify-between">
               <div>
-                <span className="studio-eyebrow mb-3">Core Services</span>
+                <span className="studio-eyebrow mb-3">Disciplines</span>
                 <h2 className="font-display text-3xl text-fg sm:text-4xl">{heading}</h2>
               </div>
               {subheading ? (
@@ -114,7 +114,7 @@ async function HomeContent() {
           <section id="process" className="studio-section scroll-mt-20 border-t border-border">
             <div className="mb-8 flex flex-col gap-2 md:flex-row md:items-end md:justify-between">
               <div>
-                <span className="studio-eyebrow mb-3">Workflow</span>
+                <span className="studio-eyebrow mb-3">Process</span>
                 <h2 className="font-display text-3xl text-fg sm:text-4xl">{heading}</h2>
               </div>
               {subheading ? (
@@ -186,7 +186,7 @@ async function HomeContent() {
           <section id="about" className="studio-section scroll-mt-20 border-t border-border">
           <div className="mb-8 flex flex-col gap-2 md:flex-row md:items-end md:justify-between">
             <div>
-              <span className="studio-eyebrow mb-3">About &amp; Stack</span>
+              <span className="studio-eyebrow mb-3">Profile</span>
               <h2 className="font-display text-3xl text-fg sm:text-4xl">{heading}</h2>
             </div>
             {subheading ? (
@@ -215,26 +215,13 @@ async function HomeContent() {
 
             {hasSkills ? (
               <SpotlightCard className={`bento-card p-6 ${hasBio ? "lg:col-span-7" : "lg:col-span-12"}`}>
-                <h3 className="font-display text-xl text-fg">Tools</h3>
-                <div className="mt-4 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-                  {Array.from(skillGroups.entries()).map(([group, list]) => (
-                    <div key={group} className="space-y-2.5">
-                      <p className="text-xs text-muted">{group}</p>
-                      <ul className="space-y-1.5 text-sm text-fg-secondary">
-                        {list.map((skill, sIdx) => (
-                          <li key={skill.id} className="transition-transform duration-150 hover:translate-x-1 hover:text-fg">
-                            <StaggerItem index={sIdx} stepMs={60}>
-                              {skill.name}
-                            </StaggerItem>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                  ))}
-                </div>
-                <div className="mt-6 border-t border-border pt-4">
-                  <ToolsMarquee tools={data.skills} />
-                </div>
+                <h3 className="mb-4 font-display text-xl text-fg">Tools</h3>
+                <ToolsMarquee
+                  groups={Array.from(skillGroups.entries()).map(([group, list]) => ({
+                    group,
+                    tools: list,
+                  }))}
+                />
               </SpotlightCard>
             ) : null}
 
@@ -357,7 +344,7 @@ async function HomeContent() {
         <Reveal>
           <section id="faq" className="studio-section scroll-mt-20 border-t border-border">
             <div className="mb-10 text-center">
-              <span className="studio-eyebrow mb-3">Questions</span>
+              <span className="studio-eyebrow mb-3">Answers</span>
               <h2 className="font-display text-3xl text-fg sm:text-4xl">{heading}</h2>
               {subheading ? (
                 <p className="mx-auto mt-2 max-w-[48ch] text-sm text-muted">
@@ -386,7 +373,7 @@ async function HomeContent() {
           <div className="grid gap-8 lg:grid-cols-12">
             <div className="flex flex-col justify-between gap-6 lg:col-span-5">
               <div>
-                <span className="studio-eyebrow mb-3">Contact</span>
+                <span className="studio-eyebrow mb-3">Inquiry</span>
                 <h2 className="font-display text-3xl text-fg sm:text-4xl">
                   {stripTrailingPeriod(heading)}
                 </h2>
