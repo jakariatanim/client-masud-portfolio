@@ -2537,6 +2537,7 @@ export function VisualEditor({ username }: { username: string }) {
           <TextField label="Title" value={String(row.title ?? "")} onChange={(v) => updateLocalRow("services", row.id, { title: v })} />
           <TextField label="Slug" value={String(row.slug ?? "")} onChange={(v) => updateLocalRow("services", row.id, { slug: v })} />
           <TextField label="Short description" multiline value={String(row.shortDescription ?? "")} onChange={(v) => updateLocalRow("services", row.id, { shortDescription: v })} />
+          <TextField label="Full description (shown in panel)" multiline value={String(row.description ?? "")} onChange={(v) => updateLocalRow("services", row.id, { description: v })} />
           <ToggleField label="Lead discipline (wide card)" checked={Boolean(row.isLead)} onChange={(v) => updateLocalRow("services", row.id, { isLead: v })} />
           <ToggleField label="Visible on site" checked={Boolean(row.isVisible)} onChange={(v) => updateLocalRow("services", row.id, { isVisible: v })} />
           <div className="flex gap-2">

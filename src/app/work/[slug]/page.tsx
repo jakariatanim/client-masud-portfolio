@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
@@ -7,6 +8,20 @@ import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { YouTubeFacade } from "@/components/youtube-facade";
 import { GalleryModal } from "@/components/gallery-modal";
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
+  const { slug } = await params;
+  const detail = await getPublicProjectBySlug(slug);
+  if (!detail) return {};
+  return {
+    title: detail.project.title,
+    description: detail.project.summary || detail.project.title,
+  };
+}
 
 async function WorkDetail({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
@@ -19,7 +34,8 @@ async function WorkDetail({ params }: { params: Promise<{ slug: string }> }) {
 
   const { project, category, service, media, metrics } = detail;
   const siteName = shell.settings?.siteName ?? "Portfolio";
-  const isVertical = project.format === "9:16";
+  const isVertical =
+    project.format === "9:16" || project.youtubeUrl.includes("/shorts/");
   const isVideo =
     category?.slug === "video-editing" ||
     project.format === "16:9" ||

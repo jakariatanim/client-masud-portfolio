@@ -70,16 +70,22 @@ export async function POST(req: Request) {
     .from(adminUsers)
     .where(eq(adminUsers.username, username));
 
-  if (envMatches) {
-    if (!user) {
+  if (!user) {
+    // Allow env-based bootstrap ONLY when the admin account does not exist in DB yet.
+    if (envMatches) {
       const { hash, salt } = hashPassword(password);
       const [created] = await db
         .insert(adminUsers)
         .values({ username, passwordHash: hash, passwordSalt: salt, sessionVersion: 1 })
         .returning();
       user = created;
+    } else {
+      return NextResponse.json(
+        { error: "Invalid username or password" },
+        { status: 401 },
+      );
     }
-  } else if (!user || !verifyPassword(password, user.passwordHash, user.passwordSalt)) {
+  } else if (!verifyPassword(password, user.passwordHash, user.passwordSalt)) {
     return NextResponse.json(
       { error: "Invalid username or password" },
       { status: 401 },
