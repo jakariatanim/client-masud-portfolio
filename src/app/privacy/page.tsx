@@ -5,9 +5,12 @@ import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 
 const DEFAULT_PRIVACY_TEXT = [
-  "This portfolio collects only the details you submit through the contact form (name, email address, and project message) solely to reply to your inquiry.",
-  "Videos use privacy-enhanced YouTube embeds (youtube-nocookie.com) that load only after you click play. Your theme choice is stored locally in your browser.",
-  "To remove a message you submitted, contact the email address listed on the home page or footer.",
+  "1. Information We Collect\nWhen you submit an inquiry through the contact form on this portfolio, we collect only the details you choose to provide—such as your name, email address, selected service, optional budget range, and project description.",
+  "2. How Your Information Is Used\nYour inquiry details are used strictly to respond to your message, discuss potential creative collaboration, and prepare project estimates. We never sell, rent, or trade your personal information to third parties or marketing lists.",
+  "3. Embedded Media & Third-Party Services\nPortfolio video previews use privacy-enhanced YouTube embeds (youtube-nocookie.com) that only connect when you click play. Portfolio images and downloadable documents (such as a CV PDF) are served securely via Cloudinary. Form submissions are stored securely in our database and may trigger an email alert via Resend.",
+  "4. Cookies & Tracking\nThis public portfolio does not use invasive advertising trackers, behavioral profiling, or third-party analytics cookies.",
+  "5. Data Retention & Your Rights\nInquiry messages are kept only as long as needed for client communication and project records. You may request access to, correction of, or permanent deletion of any message you submitted at any time by contacting the email address listed below.",
+  "6. Policy Updates\nWe may update this Privacy Policy occasionally to reflect improvements to this website. Any changes will be posted directly on this page.",
 ].join("\n\n");
 
 async function PrivacyContent() {
