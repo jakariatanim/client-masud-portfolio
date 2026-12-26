@@ -44,6 +44,16 @@ export function SiteHeader({
         <Link
           href="/"
           aria-label={logoText}
+          onClick={(e) => {
+            setMenuOpen(false);
+            if (typeof window !== "undefined" && window.location.pathname === "/") {
+              e.preventDefault();
+              if (window.location.hash) {
+                window.history.replaceState(null, "", "/");
+              }
+              window.scrollTo({ top: 0, behavior: "smooth" });
+            }
+          }}
           className="inline-flex items-center gap-2.5 font-display text-base font-medium tracking-[-0.02em] text-fg whitespace-nowrap transition-opacity duration-150 hover:opacity-85"
         >
           {logoUrl ? (
