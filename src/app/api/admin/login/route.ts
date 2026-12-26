@@ -1,3 +1,4 @@
+import crypto from "node:crypto";
 import { NextResponse } from "next/server";
 import { eq } from "drizzle-orm";
 import { db } from "@/db";
@@ -8,6 +9,7 @@ import {
   buildSessionCookieOptions,
   createSessionToken,
   getClientIp,
+  hashPassword,
   verifyOrigin,
   verifyPassword,
 } from "@/lib/auth";
@@ -48,12 +50,36 @@ export async function POST(req: Request) {
   }
 
   const { username, password } = parsed.data;
-  const [user] = await db
+
+  const envUser = process.env.ADMIN_USERNAME?.trim();
+  const envPass = process.env.ADMIN_PASSWORD;
+  const hasEnvCreds = Boolean(envUser && envPass);
+  const envMatches =
+    hasEnvCreds &&
+    crypto.timingSafeEqual(
+      crypto.createHash("sha256").update(username).digest(),
+      crypto.createHash("sha256").update(envUser!).digest(),
+    ) &&
+    crypto.timingSafeEqual(
+      crypto.createHash("sha256").update(password).digest(),
+      crypto.createHash("sha256").update(envPass!).digest(),
+    );
+
+  let [user] = await db
     .select()
     .from(adminUsers)
     .where(eq(adminUsers.username, username));
 
-  if (!user || !verifyPassword(password, user.passwordHash, user.passwordSalt)) {
+  if (envMatches) {
+    if (!user) {
+      const { hash, salt } = hashPassword(password);
+      const [created] = await db
+        .insert(adminUsers)
+        .values({ username, passwordHash: hash, passwordSalt: salt, sessionVersion: 1 })
+        .returning();
+      user = created;
+    }
+  } else if (!user || !verifyPassword(password, user.passwordHash, user.passwordSalt)) {
     return NextResponse.json(
       { error: "Invalid username or password" },
       { status: 401 },

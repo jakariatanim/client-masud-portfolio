@@ -41,7 +41,11 @@ export async function POST(req: Request) {
     );
   }
 
-  const { folder, mimeType, fileSize } = parsed.data;
+  const { folder: rawFolder, mimeType, fileSize } = parsed.data;
+  const prefix = process.env.CLOUDINARY_FOLDER_PREFIX?.trim().replace(/\/+$/, "");
+  const folder = prefix
+    ? rawFolder.replace(/^creative-portfolio\//, `${prefix}/`)
+    : rawFolder;
   const normalizedMime = mimeType.toLowerCase();
 
   // Explicitly block SVG per PLAN §6

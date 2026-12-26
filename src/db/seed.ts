@@ -19,31 +19,31 @@ import {
 } from "./schema";
 
 async function seed() {
-  console.log("Seeding database with clearly labelled demo / Practice & Concept data...");
+  console.log("Seeding database for Md. Masud Rana portfolio...");
 
   /* 1. Singleton: site_settings */
   await db
     .insert(siteSettings)
     .values({
       id: 1,
-      siteName: "Jakaria Tanim",
-      logoText: "Jakaria Tanim",
+      siteName: "Md. Masud Rana",
+      logoText: "Masud",
       logoUrl: "",
       headline: "Video Editor, Graphic Designer & Meta Marketer",
-      bio: "I am a freelance creative specializing in Video Editing, backed by Graphic Design and Meta Marketing. I produce high-retention Reels/Shorts, YouTube edits, scroll-stopping ad creatives, and structured Meta ad campaigns built for mobile audiences. I am currently open for freelance projects and creative collaborations.",
-      publicEmail: "hello@example.com",
-      whatsappNumber: "",
+      bio: "I am Md. Masud Rana, a freelance creative specializing in Video Editing, Graphic Design, and Meta Marketing. I craft retention-focused Reels, YouTube edits, clean visual branding, and structured Meta ad campaigns built for measurable growth.",
+      publicEmail: "musamasud10@gmail.com",
+      whatsappNumber: "+8801317192342",
       whatsappEnabled: false,
-      location: "Remote / Worldwide",
+      location: "Bangladesh · Remote Worldwide",
       cvUrl: "",
       headerCtaLabel: "Hire Me",
       headerCtaHref: "#contact",
       headerCtaVisible: true,
-      seoTitle: "Jakaria Tanim — Video Editor, Graphic Designer & Meta Marketer",
+      seoTitle: "Md. Masud Rana — Video Editing, Graphic Design, Meta Marketing",
       seoDescription:
-        "Freelance portfolio showcasing Video Editing (lead), Graphic Design, and Meta Marketing case studies.",
+        "I am Md. Masud Rana, a freelance creative specializing in Video Editing, Graphic Design, and Meta Marketing.",
       ogImageUrl: "",
-      footerText: "Freelance creative portfolio",
+      footerText: "Md. Masud Rana — Creative Portfolio",
       defaultTheme: "dark",
     })
     .onConflictDoNothing();
@@ -79,7 +79,7 @@ async function seed() {
   const defaultSections = [
     { key: "client_logos", heading: "Brands & Collaborations", subheading: "", sortOrder: 1, isVisible: true },
     { key: "services", heading: "Services", subheading: "Video Editing is my lead service, supported by Graphic Design and Meta Marketing.", sortOrder: 2, isVisible: true },
-    { key: "work", heading: "Selected Work", subheading: "Filter by discipline or search case studies. Sample work is marked Concept", sortOrder: 3, isVisible: true },
+    { key: "work", heading: "Selected Work", subheading: "Explore Video Editing, Graphic Design, and Meta Marketing projects", sortOrder: 3, isVisible: true },
     { key: "process", heading: "How I Work", subheading: "A clear, four-step workflow from brief to final delivery.", sortOrder: 4, isVisible: true },
     { key: "testimonials", heading: "Client Feedback", subheading: "", sortOrder: 5, isVisible: true },
     { key: "about", heading: "About & Tools", subheading: "Background, tools, and credentials", sortOrder: 6, isVisible: true },
@@ -102,14 +102,13 @@ async function seed() {
     ]);
   }
 
-  /* 5. Social links (fictional placeholder URLs) */
+  /* 5. Social links */
   const [{ value: socialCount }] = await db.select({ value: count() }).from(socialLinks);
   if (socialCount === 0) {
     await db.insert(socialLinks).values([
-      { platform: "linkedin", label: "LinkedIn", url: "https://linkedin.com/in/example-profile", sortOrder: 1, isVisible: true },
-      { platform: "youtube", label: "YouTube", url: "https://youtube.com/@example-channel", sortOrder: 2, isVisible: true },
-      { platform: "facebook", label: "Facebook Page", url: "https://facebook.com/example-page", sortOrder: 3, isVisible: true },
-      { platform: "github", label: "GitHub", url: "https://github.com/example-user", sortOrder: 4, isVisible: true },
+      { platform: "facebook", label: "Facebook Page", url: "https://www.facebook.com/musa.masud.200803", sortOrder: 1, isVisible: true },
+      { platform: "linkedin", label: "LinkedIn", url: "https://www.linkedin.com/in/md-masud-rana-1a5b92178", sortOrder: 2, isVisible: true },
+      { platform: "youtube", label: "YouTube", url: "https://youtube.com/@musamasud7555", sortOrder: 3, isVisible: true },
     ]);
   }
 
@@ -181,16 +180,14 @@ async function seed() {
   const [{ value: skillCount }] = await db.select({ value: count() }).from(skills);
   if (skillCount === 0) {
     await db.insert(skills).values([
-      { name: "Premiere Pro", serviceId: serviceIdBySlug.get("video-editing") ?? null, groupLabel: "Video Editing", sortOrder: 1, isVisible: true },
-      { name: "After Effects", serviceId: serviceIdBySlug.get("video-editing") ?? null, groupLabel: "Video Editing", sortOrder: 2, isVisible: true },
-      { name: "CapCut", serviceId: serviceIdBySlug.get("video-editing") ?? null, groupLabel: "Video Editing", sortOrder: 3, isVisible: true },
-      { name: "DaVinci Resolve", serviceId: serviceIdBySlug.get("video-editing") ?? null, groupLabel: "Video Editing", sortOrder: 4, isVisible: true },
-      { name: "Photoshop", serviceId: serviceIdBySlug.get("graphic-design") ?? null, groupLabel: "Graphic Design", sortOrder: 5, isVisible: true },
-      { name: "Illustrator", serviceId: serviceIdBySlug.get("graphic-design") ?? null, groupLabel: "Graphic Design", sortOrder: 6, isVisible: true },
-      { name: "Canva", serviceId: serviceIdBySlug.get("graphic-design") ?? null, groupLabel: "Graphic Design", sortOrder: 7, isVisible: true },
-      { name: "Meta Ads Manager", serviceId: serviceIdBySlug.get("meta-marketing") ?? null, groupLabel: "Meta Marketing", sortOrder: 8, isVisible: true },
-      { name: "Business Suite", serviceId: serviceIdBySlug.get("meta-marketing") ?? null, groupLabel: "Meta Marketing", sortOrder: 9, isVisible: true },
-      { name: "Pixel / Events", serviceId: serviceIdBySlug.get("meta-marketing") ?? null, groupLabel: "Meta Marketing", sortOrder: 10, isVisible: true },
+      { name: "Adobe Premiere Pro", serviceId: serviceIdBySlug.get("video-editing") ?? null, groupLabel: "Video Editing", sortOrder: 1, isVisible: true },
+      { name: "Adobe After Effects", serviceId: serviceIdBySlug.get("video-editing") ?? null, groupLabel: "Video Editing", sortOrder: 2, isVisible: true },
+      { name: "Adobe Photoshop", serviceId: serviceIdBySlug.get("graphic-design") ?? null, groupLabel: "Graphic Design", sortOrder: 3, isVisible: true },
+      { name: "Adobe Illustrator", serviceId: serviceIdBySlug.get("graphic-design") ?? null, groupLabel: "Graphic Design", sortOrder: 4, isVisible: true },
+      { name: "Canva", serviceId: serviceIdBySlug.get("graphic-design") ?? null, groupLabel: "Graphic Design", sortOrder: 5, isVisible: true },
+      { name: "Meta Ads Manager", serviceId: serviceIdBySlug.get("meta-marketing") ?? null, groupLabel: "Meta Marketing", sortOrder: 6, isVisible: true },
+      { name: "Meta Business Suite", serviceId: serviceIdBySlug.get("meta-marketing") ?? null, groupLabel: "Meta Marketing", sortOrder: 7, isVisible: true },
+      { name: "Meta Pixel / Events", serviceId: serviceIdBySlug.get("meta-marketing") ?? null, groupLabel: "Meta Marketing", sortOrder: 8, isVisible: true },
     ]);
   }
 
@@ -412,16 +409,24 @@ async function seed() {
     ]);
   }
 
-  /* 11. Education & Certifications (clearly marked Demo) */
+  /* 11. Education & Certifications */
   const [{ value: eduCount }] = await db.select({ value: count() }).from(education);
   if (eduCount === 0) {
     await db.insert(education).values([
       {
-        degree: "Bachelor's Degree in [Your Field] (Demo)",
-        institution: "[University Name] — edit in /admin",
-        period: "Year – Year",
-        note: "Demo placeholder entry. Update with your real education in /admin.",
+        degree: "Masters",
+        institution: "National University",
+        period: "2020",
+        note: "",
         sortOrder: 1,
+        isVisible: true,
+      },
+      {
+        degree: "Honours / Bachelor",
+        institution: "National University",
+        period: "2019",
+        note: "",
+        sortOrder: 2,
         isVisible: true,
       },
     ]);
@@ -431,17 +436,17 @@ async function seed() {
   if (certCount === 0) {
     await db.insert(certifications).values([
       {
-        title: "Video Editing & Post-Production Fundamentals (Demo)",
-        issuer: "[Platform / Institute] — edit in /admin",
-        issueYear: "2025",
+        title: "Video Editing & Motion Graphics",
+        issuer: "Creative IT Institute",
+        issueYear: "2023",
         credentialUrl: "",
         sortOrder: 1,
         isVisible: true,
       },
       {
-        title: "Meta Social Media Marketing Foundations (Demo)",
-        issuer: "[Platform / Institute] — edit in /admin",
-        issueYear: "2025",
+        title: "Digital & Meta Marketing",
+        issuer: "BITM (BASIS)",
+        issueYear: "2024",
         credentialUrl: "",
         sortOrder: 2,
         isVisible: true,
@@ -460,14 +465,14 @@ async function seed() {
         isVisible: true,
       },
       {
-        question: "Can I update everything on this portfolio without coding?",
-        answer: "Yes. Services, projects, media, bio, links, visibility toggles, and section order are all managed from /admin.",
+        question: "How fast can you deliver a project?",
+        answer: "Short-form reels and ad creatives are typically delivered within 24 to 48 hours after receiving raw footage and brief.",
         sortOrder: 2,
         isVisible: true,
       },
       {
-        question: "Are the sample projects real client work?",
-        answer: "No. Items marked Practice / Concept are demo showcases created to demonstrate workflow, layout, and case-study structure.",
+        question: "Do you handle monthly retainers?",
+        answer: "Yes. Both one-off projects and ongoing monthly packages for Video Editing, Design, and Meta Ads are available.",
         sortOrder: 3,
         isVisible: true,
       },
