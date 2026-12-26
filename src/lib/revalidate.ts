@@ -1,11 +1,9 @@
-import { revalidatePath, revalidateTag, updateTag } from "next/cache";
+import { revalidatePath, revalidateTag } from "next/cache";
 
 export function revalidatePublicSite(slug?: string) {
   try {
-    updateTag("site-settings");
-    updateTag("portfolio-data");
-    revalidateTag("site-settings", "max");
-    revalidateTag("portfolio-data", "max");
+    revalidateTag("site-settings", { expire: 0 });
+    revalidateTag("portfolio-data", { expire: 0 });
     revalidatePath("/");
     revalidatePath("/privacy");
     revalidatePath("/work/[slug]", "page");
