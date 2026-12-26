@@ -9,7 +9,8 @@ import { FaqAccordion } from "@/components/faq-accordion";
 import { ContactForm } from "@/components/contact-form";
 import { HashScroll } from "@/components/hash-scroll";
 import { ScrollProgressBar } from "@/components/motion/scroll-progress";
-import { Reveal, StaggerItem } from "@/components/motion/reveal";
+import { CustomCursor } from "@/components/motion/custom-cursor";
+import { Reveal, StaggerItem, WordReveal } from "@/components/motion/reveal";
 import { SpotlightCard } from "@/components/motion/spotlight-card";
 import { MagneticWrap } from "@/components/motion/magnetic-button";
 import { HeroParallax } from "@/components/motion/hero-parallax";
@@ -87,7 +88,7 @@ async function HomeContent() {
                   ? "md:col-span-2 lg:col-span-6"
                   : "md:col-span-1 lg:col-span-3";
                 return (
-                  <StaggerItem key={service.id} index={idx} stepMs={70} className={colClass}>
+                  <StaggerItem key={service.id} index={idx} stepMs={105} className={colClass}>
                     <SpotlightCard
                       className={`bento-card flex h-full flex-col justify-between p-6 ${
                         isLead ? "bg-surface-2/60" : ""
@@ -151,7 +152,7 @@ async function HomeContent() {
             <ProcessTrack>
               <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
                 {data.processSteps.map((step, idx) => (
-                  <StaggerItem key={step.id} index={idx} stepMs={80} className="h-full">
+                  <StaggerItem key={step.id} index={idx} stepMs={110} className="h-full">
                     <SpotlightCard className="bento-card relative z-10 h-full p-6">
                       <article>
                         <span className="inline-flex h-6 items-center rounded-md border border-border bg-bg px-2 font-mono text-xs text-accent tabular-nums">
@@ -495,6 +496,7 @@ async function HomeContent() {
   return (
     <>
       <ScrollProgressBar />
+      <CustomCursor />
       <HashScroll />
       <SiteHeader
         logoText={settings?.logoText || siteName}
@@ -561,20 +563,13 @@ async function HomeContent() {
                   ) : null}
 
                   <h1 className="font-display text-[clamp(2.25rem,5vw,3.75rem)] leading-[1.06] text-fg">
-                    <span className="studio-mask-line">
-                      <span
-                        className="studio-mask-inner"
-                        style={{ "--hero-delay": "80ms" } as CSSProperties}
-                      >
-                        {stripTrailingPeriod(hero.headline)}
-                      </span>
-                    </span>
+                    <WordReveal text={stripTrailingPeriod(hero.headline)} baseDelayMs={80} stepMs={55} />
                   </h1>
 
                   {hero.subheadline ? (
                     <p
                       className="studio-hero-fade mt-5 max-w-[46ch] text-base leading-relaxed text-fg-secondary sm:text-lg"
-                      style={{ "--hero-delay": "170ms" } as CSSProperties}
+                      style={{ "--hero-delay": "340ms" } as CSSProperties}
                     >
                       {hero.subheadline}
                     </p>
@@ -582,10 +577,10 @@ async function HomeContent() {
 
                   <div
                     className="studio-hero-fade mt-8 flex flex-wrap items-center gap-3"
-                    style={{ "--hero-delay": "250ms" } as CSSProperties}
+                    style={{ "--hero-delay": "440ms" } as CSSProperties}
                   >
                     {hero.primaryCtaVisible && hero.primaryCtaLabel ? (
-                      <MagneticWrap strength={4}>
+                      <MagneticWrap strength={7}>
                         <Link
                           href={hero.primaryCtaHref}
                           className="bento-btn-primary studio-btn-shine inline-flex h-11 items-center justify-center px-5 text-sm"
@@ -595,7 +590,7 @@ async function HomeContent() {
                       </MagneticWrap>
                     ) : null}
                     {hero.secondaryCtaVisible && hero.secondaryCtaLabel ? (
-                      <MagneticWrap strength={3}>
+                      <MagneticWrap strength={6}>
                         <Link
                           href={hero.secondaryCtaHref}
                           className="bento-btn-secondary studio-btn-shine inline-flex h-11 items-center justify-center px-5 text-sm"
@@ -612,7 +607,7 @@ async function HomeContent() {
                     className="studio-hero-fade lg:col-span-6"
                     style={{ "--hero-delay": "310ms" } as CSSProperties}
                   >
-                    <HeroParallax maxOffset={5}>
+                    <HeroParallax maxOffset={14}>
                       <div
                         className={`relative overflow-hidden ${
                           isPortrait ? "mx-auto max-w-[400px] lg:ml-auto lg:mr-0" : "w-full"

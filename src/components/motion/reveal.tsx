@@ -64,7 +64,7 @@ export function StaggerItem({
   children,
   index,
   className = "",
-  stepMs = 55,
+  stepMs = 95,
 }: StaggerItemProps) {
   return (
     <div
@@ -73,5 +73,34 @@ export function StaggerItem({
     >
       {children}
     </div>
+  );
+}
+
+/**
+ * Word-by-word masked headline reveal for hero / display typography.
+ */
+export function WordReveal({
+  text,
+  baseDelayMs = 80,
+  stepMs = 55,
+}: {
+  text: string;
+  baseDelayMs?: number;
+  stepMs?: number;
+}) {
+  const words = text.split(/\s+/).filter(Boolean);
+  return (
+    <>
+      {words.map((word, idx) => (
+        <span key={`${word}-${idx}`} className="inline-block overflow-hidden align-bottom mr-[0.26em] last:mr-0">
+          <span
+            className="studio-mask-inner"
+            style={{ "--hero-delay": `${baseDelayMs + idx * stepMs}ms` } as CSSProperties}
+          >
+            {word}
+          </span>
+        </span>
+      ))}
+    </>
   );
 }

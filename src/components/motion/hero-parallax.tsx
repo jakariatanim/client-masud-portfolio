@@ -9,12 +9,12 @@ interface HeroParallaxProps {
 }
 
 /**
- * Micro-parallax (4-6px) on Hero visual for desktop (pointer: fine) only.
+ * Noticeable depth parallax + gentle 3D tilt + ambient Teal glow on Hero visual (desktop pointer: fine).
  */
 export function HeroParallax({
   children,
   className = "",
-  maxOffset = 5,
+  maxOffset = 14,
 }: HeroParallaxProps) {
   const innerRef = useRef<HTMLDivElement>(null);
 
@@ -24,23 +24,31 @@ export function HeroParallax({
     const el = innerRef.current;
     if (!el) return;
     const rect = e.currentTarget.getBoundingClientRect();
-    const dx = ((e.clientX - rect.left) / rect.width - 0.5) * -2 * maxOffset;
-    const dy = ((e.clientY - rect.top) / rect.height - 0.5) * -2 * maxOffset;
-    el.style.transform = `translate3d(${dx.toFixed(2)}px, ${dy.toFixed(2)}px, 0)`;
+    const px = (e.clientX - rect.left) / rect.width - 0.5;
+    const py = (e.clientY - rect.top) / rect.height - 0.5;
+    const dx = (-px * 2 * maxOffset).toFixed(2);
+    const dy = (-py * 2 * maxOffset).toFixed(2);
+    const rotY = (px * 6).toFixed(2);
+    const rotX = (-py * 6).toFixed(2);
+    el.style.transform = `perspective(1000px) translate3d(${dx}px, ${dy}px, 0) rotateX(${rotX}deg) rotateY(${rotY}deg)`;
   }
 
   function handleMouseLeave() {
     const el = innerRef.current;
     if (!el) return;
-    el.style.transform = "translate3d(0, 0, 0)";
+    el.style.transform = "perspective(1000px) translate3d(0, 0, 0) rotateX(0deg) rotateY(0deg)";
   }
 
   return (
     <div
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
-      className={className}
+      className={`relative ${className}`}
     >
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -inset-6 -z-10 rounded-full bg-accent/12 blur-3xl"
+      />
       <div
         ref={innerRef}
         className="h-full w-full transition-transform duration-300 ease-out will-change-transform"

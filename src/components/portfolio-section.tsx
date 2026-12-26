@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState, type MouseEvent } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { ArrowUpRight, LayoutGrid, List, Play, Search, X } from "lucide-react";
 import { extractYouTubeId, getYouTubeThumbnailUrl } from "@/lib/youtube";
 import { YouTubeFacade } from "./youtube-facade";
@@ -58,7 +58,7 @@ function DisciplinePreview({ project }: { project: PortfolioProject }) {
         <img
           src={project.coverUrl || getYouTubeThumbnailUrl(ytId)}
           alt={project.coverAlt || project.title}
-          className="h-full w-full object-cover transition-transform duration-200 group-hover:scale-[1.02]"
+          className="h-full w-full object-cover transition-transform duration-300 ease-out group-hover:scale-[1.06]"
           loading="lazy"
         />
         <div className="absolute inset-0 flex items-center justify-center bg-black/25 transition-colors duration-150 group-hover:bg-black/40">
@@ -81,7 +81,7 @@ function DisciplinePreview({ project }: { project: PortfolioProject }) {
       <img
         src={project.coverUrl}
         alt={project.coverAlt || project.title}
-        className="h-full w-full object-cover transition-transform duration-200 group-hover:scale-[1.02]"
+        className="h-full w-full object-cover transition-transform duration-300 ease-out group-hover:scale-[1.06]"
         loading="lazy"
       />
     );
@@ -157,39 +157,12 @@ function HoverThumbPreview({
   project: PortfolioProject;
   isVideo: boolean;
 }) {
-  const pillRef = useRef<HTMLDivElement>(null);
-  const [hovered, setHovered] = useState(false);
-
-  function handleMouseMove(e: MouseEvent<HTMLDivElement>) {
-    if (!window.matchMedia("(pointer: fine)").matches) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const pill = pillRef.current;
-    if (!pill) return;
-    const rect = e.currentTarget.getBoundingClientRect();
-    const x = e.clientX - rect.left;
-    const y = e.clientY - rect.top;
-    pill.style.transform = `translate3d(${x - 36}px, ${y - 16}px, 0)`;
-  }
-
   return (
     <div
-      onMouseEnter={() => {
-        if (window.matchMedia("(pointer: fine)").matches) setHovered(true);
-      }}
-      onMouseLeave={() => setHovered(false)}
-      onMouseMove={handleMouseMove}
+      data-cursor={isVideo ? "play" : "view"}
       className="relative aspect-[16/10] w-full overflow-hidden border-b border-border"
     >
       <DisciplinePreview project={project} />
-      <div
-        ref={pillRef}
-        aria-hidden="true"
-        className={`pointer-events-none absolute top-0 left-0 hidden items-center gap-1 rounded-full border border-accent/60 bg-bg/90 px-3 py-1 font-mono text-[11px] text-accent shadow-sm backdrop-blur-sm transition-opacity duration-150 will-change-transform md:inline-flex ${
-          hovered ? "opacity-100" : "opacity-0"
-        }`}
-      >
-        {isVideo ? "Play ▶" : "View ↗"}
-      </div>
     </div>
   );
 }
@@ -429,7 +402,7 @@ export function PortfolioSection({
               project.youtubeUrl && extractYouTubeId(project.youtubeUrl),
             );
             return (
-              <StaggerItem key={project.id} index={idx} stepMs={50} className="h-full">
+              <StaggerItem key={project.id} index={idx} stepMs={90} className="h-full">
                 <SpotlightCard className="bento-card group flex h-full flex-col overflow-hidden transition-[border-color,transform] duration-200 hover:-translate-y-0.5 hover:border-accent/60">
                   <button
                     type="button"

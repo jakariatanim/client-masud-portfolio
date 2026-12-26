@@ -14,7 +14,7 @@ interface MagneticWrapProps {
 export function MagneticWrap({
   children,
   className = "",
-  strength = 4,
+  strength = 7,
 }: MagneticWrapProps) {
   const ref = useRef<HTMLDivElement>(null);
 
