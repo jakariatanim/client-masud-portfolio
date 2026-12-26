@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { ArrowUpRight, LayoutGrid, List, Play, Search, X } from "lucide-react";
+import { ArrowUpRight, LayoutGrid, List, Play, X } from "lucide-react";
 import { extractYouTubeId, getYouTubeThumbnailUrl } from "@/lib/youtube";
 import { YouTubeFacade } from "./youtube-facade";
 import { SpotlightCard } from "./motion/spotlight-card";
@@ -175,7 +175,6 @@ export function PortfolioSection({
   projects,
 }: PortfolioSectionProps) {
   const [activeCategory, setActiveCategory] = useState("all");
-  const [query, setQuery] = useState("");
   const [viewMode, setViewMode] = useState<"grid" | "index">("grid");
   const [activeProject, setActiveProject] = useState<PortfolioProject | null>(null);
   const filterGroupRef = useRef<HTMLDivElement>(null);
@@ -227,20 +226,11 @@ export function PortfolioSection({
   }, [activeProject]);
 
   const filtered = useMemo(() => {
-    const q = query.trim().toLowerCase();
-    return projects.filter((project) => {
-      const catOk =
-        activeCategory === "all" || project.categorySlug === activeCategory;
-      if (!catOk) return false;
-      if (!q) return true;
-      return (
-        project.title.toLowerCase().includes(q) ||
-        project.summary.toLowerCase().includes(q) ||
-        project.categoryName.toLowerCase().includes(q) ||
-        project.toolsUsed.toLowerCase().includes(q)
-      );
-    });
-  }, [projects, activeCategory, query]);
+    return projects.filter(
+      (project) =>
+        activeCategory === "all" || project.categorySlug === activeCategory,
+    );
+  }, [projects, activeCategory]);
 
   return (
     <section id="work" className="studio-section scroll-mt-20 border-t border-border">
@@ -257,22 +247,6 @@ export function PortfolioSection({
           </div>
 
           <div className="flex items-center gap-2">
-            <div className="relative flex-1 sm:w-56 sm:flex-none">
-              <Search
-                className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted"
-                strokeWidth={1.5}
-                aria-hidden="true"
-              />
-              <input
-                type="search"
-                value={query}
-                onChange={(e) => setQuery(e.target.value)}
-                placeholder="Search"
-                aria-label="Search projects"
-                className="h-11 w-full rounded-lg border border-border bg-surface pl-9 pr-3 text-sm text-fg placeholder:text-muted transition-colors duration-150 focus:border-border-strong md:h-9"
-              />
-            </div>
-
             <div
               role="group"
               aria-label="Layout view"
@@ -374,7 +348,6 @@ export function PortfolioSection({
             type="button"
             onClick={() => {
               setActiveCategory("all");
-              setQuery("");
             }}
             className="bento-btn-secondary mt-4 min-h-10 px-4 text-sm cursor-pointer"
           >
