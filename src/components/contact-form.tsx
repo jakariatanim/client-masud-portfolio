@@ -212,9 +212,9 @@ export function ContactForm({
       <button
         type="submit"
         disabled={submitting}
-        className="bento-btn-primary h-11 w-full px-5 text-sm cursor-pointer disabled:opacity-60"
+        className="bento-btn-primary studio-btn-shine h-11 w-full px-5 text-sm cursor-pointer disabled:opacity-60"
       >
-        {submitting ? "Sending" : buttonText}
+        {submitting ? "Sending..." : buttonText}
       </button>
     </form>
   );

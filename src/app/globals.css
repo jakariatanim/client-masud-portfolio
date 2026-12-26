@@ -180,6 +180,163 @@ h3, h4 {
   animation: studio-enter 380ms var(--ease-studio) both;
 }
 
+/* Masked Hero headline reveal & stagger */
+@keyframes studio-mask-up {
+  from {
+    opacity: 0;
+    transform: translateY(105%);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.studio-mask-line {
+  display: block;
+  overflow: hidden;
+}
+
+.studio-mask-inner {
+  display: block;
+  animation: studio-mask-up 560ms var(--ease-studio) both;
+  animation-delay: var(--hero-delay, 0ms);
+}
+
+.studio-hero-fade {
+  animation: studio-enter 480ms var(--ease-studio) both;
+  animation-delay: var(--hero-delay, 0ms);
+}
+
+/* Live status dot subtle pulse */
+@keyframes studio-pulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.95;
+  }
+  50% {
+    transform: scale(1.45);
+    opacity: 0.45;
+  }
+}
+
+.studio-live-dot {
+  animation: studio-pulse 2.2s ease-in-out infinite;
+}
+
+/* Scroll-triggered reveal & stagger */
+.studio-reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 520ms var(--ease-studio), transform 520ms var(--ease-studio);
+  will-change: opacity, transform;
+}
+
+.studio-reveal[data-visible="true"] {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.studio-stagger-item {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 480ms var(--ease-studio), transform 480ms var(--ease-studio);
+  transition-delay: var(--stagger-delay, 0ms);
+  will-change: opacity, transform;
+}
+
+.studio-reveal[data-visible="true"] .studio-stagger-item {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Button light sweep */
+.studio-btn-shine {
+  position: relative;
+  overflow: hidden;
+}
+
+.studio-btn-shine::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    110deg,
+    transparent 25%,
+    rgba(255, 255, 255, 0.22) 50%,
+    transparent 75%
+  );
+  transform: translateX(-120%);
+  opacity: 0;
+  pointer-events: none;
+  transition: transform 520ms var(--ease-studio), opacity 220ms ease;
+}
+
+.studio-btn-shine:hover::after {
+  transform: translateX(120%);
+  opacity: 1;
+}
+
+/* Desktop-only Bento card border/surface spotlight */
+.studio-spotlight-card {
+  position: relative;
+}
+
+@media (pointer: fine) {
+  .studio-spotlight-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    background: radial-gradient(
+      260px circle at var(--mx, -999px) var(--my, -999px),
+      rgba(45, 212, 191, 0.48),
+      rgba(45, 212, 191, 0.08) 45%,
+      transparent 75%
+    );
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 220ms ease;
+  }
+
+  .studio-spotlight-card:hover::before {
+    opacity: 1;
+  }
+}
+
+/* Lightbox modal open transition */
+@keyframes studio-modal-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes studio-modal-scale {
+  from {
+    opacity: 0;
+    transform: scale(0.95) translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.studio-modal-backdrop {
+  animation: studio-modal-fade 200ms ease-out both;
+}
+
+.studio-modal-panel {
+  animation: studio-modal-scale 240ms var(--ease-studio) both;
+}
+
+.studio-page-enter {
+  animation: studio-enter 340ms var(--ease-studio) both;
+}
+
 /* Fluid section rhythm across mobile, tablet, desktop */
 .studio-section {
   padding-block: clamp(3rem, 6vw, 5.5rem);

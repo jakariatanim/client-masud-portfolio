@@ -1,9 +1,11 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState, type MouseEvent } from "react";
 import { ArrowUpRight, LayoutGrid, List, Play, Search, X } from "lucide-react";
 import { extractYouTubeId, getYouTubeThumbnailUrl } from "@/lib/youtube";
 import { YouTubeFacade } from "./youtube-facade";
+import { SpotlightCard } from "./motion/spotlight-card";
+import { StaggerItem } from "./motion/reveal";
 
 export interface PortfolioCategory {
   id: number;
@@ -148,6 +150,50 @@ function DisciplinePreview({ project }: { project: PortfolioProject }) {
   );
 }
 
+function HoverThumbPreview({
+  project,
+  isVideo,
+}: {
+  project: PortfolioProject;
+  isVideo: boolean;
+}) {
+  const pillRef = useRef<HTMLDivElement>(null);
+  const [hovered, setHovered] = useState(false);
+
+  function handleMouseMove(e: MouseEvent<HTMLDivElement>) {
+    if (!window.matchMedia("(pointer: fine)").matches) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const pill = pillRef.current;
+    if (!pill) return;
+    const rect = e.currentTarget.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+    pill.style.transform = `translate3d(${x - 36}px, ${y - 16}px, 0)`;
+  }
+
+  return (
+    <div
+      onMouseEnter={() => {
+        if (window.matchMedia("(pointer: fine)").matches) setHovered(true);
+      }}
+      onMouseLeave={() => setHovered(false)}
+      onMouseMove={handleMouseMove}
+      className="relative aspect-[16/10] w-full overflow-hidden border-b border-border"
+    >
+      <DisciplinePreview project={project} />
+      <div
+        ref={pillRef}
+        aria-hidden="true"
+        className={`pointer-events-none absolute top-0 left-0 hidden items-center gap-1 rounded-full border border-accent/60 bg-bg/90 px-3 py-1 font-mono text-[11px] text-accent shadow-sm backdrop-blur-sm transition-opacity duration-150 will-change-transform md:inline-flex ${
+          hovered ? "opacity-100" : "opacity-0"
+        }`}
+      >
+        {isVideo ? "Play ▶" : "View ↗"}
+      </div>
+    </div>
+  );
+}
+
 export function PortfolioSection({
   heading,
   subheading,
@@ -158,6 +204,33 @@ export function PortfolioSection({
   const [query, setQuery] = useState("");
   const [viewMode, setViewMode] = useState<"grid" | "index">("grid");
   const [activeProject, setActiveProject] = useState<PortfolioProject | null>(null);
+  const filterGroupRef = useRef<HTMLDivElement>(null);
+  const filterBtnRefs = useRef<Record<string, HTMLButtonElement | null>>({});
+  const [filterPill, setFilterPill] = useState<{
+    left: number;
+    top: number;
+    width: number;
+    height: number;
+    ready: boolean;
+  }>({ left: 0, top: 0, width: 0, height: 0, ready: false });
+
+  useEffect(() => {
+    const group = filterGroupRef.current;
+    const btn = filterBtnRefs.current[activeCategory];
+    const id = window.requestAnimationFrame(() => {
+      if (!group || !btn) return;
+      const gRect = group.getBoundingClientRect();
+      const bRect = btn.getBoundingClientRect();
+      setFilterPill({
+        left: bRect.left - gRect.left,
+        top: bRect.top - gRect.top,
+        width: bRect.width,
+        height: bRect.height,
+        ready: true,
+      });
+    });
+    return () => window.cancelAnimationFrame(id);
+  }, [activeCategory, categories]);
 
   useEffect(() => {
     if (!activeProject) return;
@@ -246,17 +319,32 @@ export function PortfolioSection({
         </div>
 
         <div
+          ref={filterGroupRef}
           role="group"
           aria-label="Filter projects by service"
-          className="flex flex-wrap gap-2"
+          className="relative flex flex-wrap gap-2"
         >
+          {filterPill.ready ? (
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute top-0 left-0 rounded-lg border border-accent/50 bg-accent-soft transition-[transform,width,height] duration-250 ease-out will-change-transform"
+              style={{
+                width: filterPill.width,
+                height: filterPill.height,
+                transform: `translate3d(${filterPill.left}px, ${filterPill.top}px, 0)`,
+              }}
+            />
+          ) : null}
           <button
+            ref={(el) => {
+              filterBtnRefs.current["all"] = el;
+            }}
             type="button"
             onClick={() => setActiveCategory("all")}
             aria-pressed={activeCategory === "all"}
-            className={`inline-flex min-h-11 items-center gap-2 rounded-lg border px-3.5 text-sm transition-colors duration-150 cursor-pointer md:min-h-9 ${
+            className={`relative z-10 inline-flex min-h-11 items-center gap-2 rounded-lg border px-3.5 text-sm transition-colors duration-150 cursor-pointer md:min-h-9 ${
               activeCategory === "all"
-                ? "border-accent/50 bg-accent-soft text-accent"
+                ? "border-transparent text-accent"
                 : "border-border bg-surface text-fg-secondary hover:bg-surface-2 hover:text-fg"
             }`}
           >
@@ -270,12 +358,15 @@ export function PortfolioSection({
             return (
               <button
                 key={cat.id}
+                ref={(el) => {
+                  filterBtnRefs.current[cat.slug] = el;
+                }}
                 type="button"
                 onClick={() => setActiveCategory(cat.slug)}
                 aria-pressed={active}
-                className={`inline-flex min-h-11 items-center gap-2 rounded-lg border px-3.5 text-sm transition-colors duration-150 cursor-pointer md:min-h-9 ${
+                className={`relative z-10 inline-flex min-h-11 items-center gap-2 rounded-lg border px-3.5 text-sm transition-colors duration-150 cursor-pointer md:min-h-9 ${
                   active
-                    ? "border-accent/50 bg-accent-soft text-accent"
+                    ? "border-transparent text-accent"
                     : "border-border bg-surface text-fg-secondary hover:bg-surface-2 hover:text-fg"
                 }`}
               >
@@ -333,43 +424,49 @@ export function PortfolioSection({
         </div>
       ) : (
         <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-          {filtered.map((project) => (
-            <button
-              key={project.id}
-              type="button"
-              onClick={() => setActiveProject(project)}
-              className="bento-card group flex flex-col overflow-hidden text-left transition-[border-color,transform] duration-150 hover:-translate-y-0.5 hover:border-accent/60 cursor-pointer"
-            >
-              <div className="aspect-[16/10] w-full overflow-hidden border-b border-border">
-                <DisciplinePreview project={project} />
-              </div>
+          {filtered.map((project, idx) => {
+            const isVideo = Boolean(
+              project.youtubeUrl && extractYouTubeId(project.youtubeUrl),
+            );
+            return (
+              <StaggerItem key={project.id} index={idx} stepMs={50} className="h-full">
+                <SpotlightCard className="bento-card group flex h-full flex-col overflow-hidden transition-[border-color,transform] duration-200 hover:-translate-y-0.5 hover:border-accent/60">
+                  <button
+                    type="button"
+                    onClick={() => setActiveProject(project)}
+                    className="flex h-full w-full flex-col text-left cursor-pointer"
+                  >
+                    <HoverThumbPreview project={project} isVideo={isVideo} />
 
-              <div className="flex flex-1 flex-col p-5">
-                <div className="mb-2 flex items-center justify-between gap-2 font-mono text-xs text-muted tabular-nums">
-                  <span>{project.categoryName}</span>
-                </div>
+                    <div className="flex flex-1 flex-col p-5">
+                      <div className="mb-2 flex items-center justify-between gap-2 font-mono text-xs text-muted tabular-nums">
+                        <span>{project.categoryName}</span>
+                      </div>
 
-                <div className="flex items-start justify-between gap-3">
-                  <h3 className="font-display text-lg leading-snug text-fg transition-colors duration-150 group-hover:text-accent">
-                    {project.title}
-                  </h3>
-                  <ArrowUpRight
-                    className="mt-1 h-4 w-4 shrink-0 text-muted transition-colors duration-150 group-hover:text-accent"
-                    strokeWidth={1.5}
-                    aria-hidden="true"
-                  />
-                </div>
+                      <div className="flex items-start justify-between gap-3">
+                        <h3 className="font-display text-lg leading-snug text-fg transition-colors duration-150 group-hover:text-accent">
+                          {project.title}
+                        </h3>
+                        <ArrowUpRight
+                          className="mt-1 h-4 w-4 shrink-0 text-muted transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-accent"
+                          strokeWidth={1.5}
+                          aria-hidden="true"
+                        />
+                      </div>
 
-                <p className="mt-2 line-clamp-2 text-sm text-fg-secondary">
-                  {project.summary}
-                </p>
+                      <p className="mt-2 line-clamp-2 text-sm text-fg-secondary">
+                        {project.summary}
+                      </p>
 
-                <div className="mt-auto pt-4 text-xs text-muted">
-                  <span className="truncate block">{project.toolsUsed}</span>
-                </div>
-              </div>
-            </button>
-          ))}
+                      <div className="mt-auto pt-4 text-xs text-muted">
+                        <span className="block truncate">{project.toolsUsed}</span>
+                      </div>
+                    </div>
+                  </button>
+                </SpotlightCard>
+              </StaggerItem>
+            );
+          })}
         </div>
       )}
 
@@ -380,11 +477,11 @@ export function PortfolioSection({
           aria-modal="true"
           aria-label={activeProject.title}
           onClick={() => setActiveProject(null)}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 p-3 backdrop-blur-sm sm:p-6"
+          className="studio-modal-backdrop fixed inset-0 z-50 flex items-center justify-center bg-black/85 p-3 backdrop-blur-sm sm:p-6"
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className={`relative w-full ${
+            className={`studio-modal-panel relative w-full ${
               activeProject.youtubeUrl && extractYouTubeId(activeProject.youtubeUrl) && activeProject.format === "9:16"
                 ? "max-w-[360px]"
                 : "max-w-4xl"

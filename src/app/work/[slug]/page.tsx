@@ -39,7 +39,7 @@ async function WorkDetail({ params }: { params: Promise<{ slug: string }> }) {
         ctaVisible={shell.settings?.headerCtaVisible ?? true}
       />
 
-      <main id="main-content" className="studio-container max-w-[1000px] flex-1 py-10 sm:py-16">
+      <main id="main-content" className="studio-container studio-page-enter max-w-[1000px] flex-1 py-10 sm:py-16">
         <Link
           href="/#work"
           className="inline-flex min-h-11 items-center gap-1.5 text-sm text-muted transition-colors duration-150 hover:text-fg md:min-h-0"

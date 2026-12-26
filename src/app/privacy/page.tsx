@@ -36,7 +36,7 @@ async function PrivacyContent() {
         ctaVisible={shell.settings?.headerCtaVisible ?? true}
       />
 
-      <main id="main-content" className="studio-container max-w-[760px] flex-1 py-12 sm:py-16">
+      <main id="main-content" className="studio-container studio-page-enter max-w-[760px] flex-1 py-12 sm:py-16">
         <div className="bento-card space-y-5 p-6 sm:p-10">
           <h1 className="font-display text-3xl text-fg sm:text-4xl">
             {heading}

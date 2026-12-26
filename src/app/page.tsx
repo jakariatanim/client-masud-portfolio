@@ -1,4 +1,4 @@
-import { Suspense, type ReactNode } from "react";
+import { Suspense, type CSSProperties, type ReactNode } from "react";
 import Link from "next/link";
 import { ArrowUpRight, Download } from "lucide-react";
 import { getPublicHomeData } from "@/lib/public-data";
@@ -8,6 +8,12 @@ import { PortfolioSection } from "@/components/portfolio-section";
 import { FaqAccordion } from "@/components/faq-accordion";
 import { ContactForm } from "@/components/contact-form";
 import { HashScroll } from "@/components/hash-scroll";
+import { ScrollProgressBar } from "@/components/motion/scroll-progress";
+import { Reveal, StaggerItem } from "@/components/motion/reveal";
+import { SpotlightCard } from "@/components/motion/spotlight-card";
+import { MagneticWrap } from "@/components/motion/magnetic-button";
+import { HeroParallax } from "@/components/motion/hero-parallax";
+import { ProcessTrack } from "@/components/motion/process-track";
 import { parseHeroFrame } from "@/lib/hero-frame";
 import { parseContactConfig } from "@/lib/contact-config";
 
@@ -62,94 +68,107 @@ async function HomeContent() {
     services: ({ heading, subheading }) => {
       if (data.services.length === 0) return null;
       return (
-        <section id="services" className="studio-section scroll-mt-20 border-t border-border">
-          <div className="mb-8 flex flex-col gap-2 md:flex-row md:items-end md:justify-between">
-            <h2 className="font-display text-3xl text-fg sm:text-4xl">{heading}</h2>
-            {subheading ? (
-              <p className="max-w-[46ch] text-sm text-muted">
-                {stripTrailingPeriod(subheading)}
-              </p>
-            ) : null}
-          </div>
+        <Reveal>
+          <section id="services" className="studio-section scroll-mt-20 border-t border-border">
+            <div className="mb-8 flex flex-col gap-2 md:flex-row md:items-end md:justify-between">
+              <h2 className="font-display text-3xl text-fg sm:text-4xl">{heading}</h2>
+              {subheading ? (
+                <p className="max-w-[46ch] text-sm text-muted">
+                  {stripTrailingPeriod(subheading)}
+                </p>
+              ) : null}
+            </div>
 
-          {/* Asymmetric bento: lead discipline gets wider focus */}
-          <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-12">
-            {data.services.map((service, idx) => {
-              const isLead = service.isLead;
-              const colClass = isLead
-                ? "md:col-span-2 lg:col-span-6"
-                : "md:col-span-1 lg:col-span-3";
-              return (
-                <article
-                  key={service.id}
-                  className={`bento-card flex flex-col justify-between p-6 ${colClass} ${
-                    isLead ? "bg-surface-2/60" : ""
-                  }`}
-                >
-                  <div>
-                    <div className="mb-6 flex items-center justify-between font-mono text-xs text-muted tabular-nums">
-                      <span>{String(idx + 1).padStart(2, "0")}</span>
-                      {isLead ? (
-                        <span className="text-accent">Lead discipline</span>
-                      ) : null}
-                    </div>
-                    <h3
-                      className={`font-display text-fg ${
-                        isLead ? "text-2xl sm:text-3xl" : "text-xl"
+            {/* Asymmetric bento: lead discipline gets wider focus */}
+            <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-12">
+              {data.services.map((service, idx) => {
+                const isLead = service.isLead;
+                const colClass = isLead
+                  ? "md:col-span-2 lg:col-span-6"
+                  : "md:col-span-1 lg:col-span-3";
+                return (
+                  <StaggerItem key={service.id} index={idx} stepMs={70} className={colClass}>
+                    <SpotlightCard
+                      className={`bento-card flex h-full flex-col justify-between p-6 ${
+                        isLead ? "bg-surface-2/60" : ""
                       }`}
                     >
-                      {service.title}
-                    </h3>
-                    <p className="mt-2.5 max-w-[48ch] text-sm leading-relaxed text-fg-secondary">
-                      {service.shortDescription || service.description}
-                    </p>
-                  </div>
-                </article>
-              );
-            })}
-          </div>
-        </section>
+                      <article>
+                        <div className="mb-6 flex items-center justify-between font-mono text-xs text-muted tabular-nums">
+                          <span>{String(idx + 1).padStart(2, "0")}</span>
+                          {isLead ? (
+                            <span className="text-accent">Lead discipline</span>
+                          ) : null}
+                        </div>
+                        <h3
+                          className={`font-display text-fg ${
+                            isLead ? "text-2xl sm:text-3xl" : "text-xl"
+                          }`}
+                        >
+                          {service.title}
+                        </h3>
+                        <p className="mt-2.5 max-w-[48ch] text-sm leading-relaxed text-fg-secondary">
+                          {service.shortDescription || service.description}
+                        </p>
+                      </article>
+                    </SpotlightCard>
+                  </StaggerItem>
+                );
+              })}
+            </div>
+          </section>
+        </Reveal>
       );
     },
 
     work: ({ heading, subheading }) => {
       if (data.projects.length === 0) return null;
       return (
-        <PortfolioSection
-          heading={heading}
-          subheading={stripTrailingPeriod(subheading)}
-          categories={data.categories}
-          projects={data.projects}
-        />
+        <Reveal>
+          <PortfolioSection
+            heading={heading}
+            subheading={stripTrailingPeriod(subheading)}
+            categories={data.categories}
+            projects={data.projects}
+          />
+        </Reveal>
       );
     },
 
     process: ({ heading, subheading }) => {
       if (data.processSteps.length === 0) return null;
       return (
-        <section id="process" className="studio-section scroll-mt-20 border-t border-border">
-          <div className="mb-8 flex flex-col gap-2 md:flex-row md:items-end md:justify-between">
-            <h2 className="font-display text-3xl text-fg sm:text-4xl">{heading}</h2>
-            {subheading ? (
-              <p className="max-w-[46ch] text-sm text-muted">
-                {stripTrailingPeriod(subheading)}
-              </p>
-            ) : null}
-          </div>
-          <div className="grid gap-px overflow-hidden rounded-2xl border border-border bg-border sm:grid-cols-2 lg:grid-cols-4">
-            {data.processSteps.map((step) => (
-              <article key={step.id} className="bg-surface p-6">
-                <span className="font-mono text-xs text-accent tabular-nums">
-                  {step.stepNumber}
-                </span>
-                <h3 className="mt-4 font-display text-lg text-fg">{step.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-fg-secondary">
-                  {step.description}
+        <Reveal>
+          <section id="process" className="studio-section scroll-mt-20 border-t border-border">
+            <div className="mb-8 flex flex-col gap-2 md:flex-row md:items-end md:justify-between">
+              <h2 className="font-display text-3xl text-fg sm:text-4xl">{heading}</h2>
+              {subheading ? (
+                <p className="max-w-[46ch] text-sm text-muted">
+                  {stripTrailingPeriod(subheading)}
                 </p>
-              </article>
-            ))}
-          </div>
-        </section>
+              ) : null}
+            </div>
+            <ProcessTrack>
+              <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+                {data.processSteps.map((step, idx) => (
+                  <StaggerItem key={step.id} index={idx} stepMs={80} className="h-full">
+                    <SpotlightCard className="bento-card relative z-10 h-full p-6">
+                      <article>
+                        <span className="inline-flex h-6 items-center rounded-md border border-border bg-bg px-2 font-mono text-xs text-accent tabular-nums">
+                          {step.stepNumber}
+                        </span>
+                        <h3 className="mt-4 font-display text-lg text-fg">{step.title}</h3>
+                        <p className="mt-2 text-sm leading-relaxed text-fg-secondary">
+                          {step.description}
+                        </p>
+                      </article>
+                    </SpotlightCard>
+                  </StaggerItem>
+                ))}
+              </div>
+            </ProcessTrack>
+          </section>
+        </Reveal>
       );
     },
 
@@ -188,7 +207,8 @@ async function HomeContent() {
       if (!hasBio && !hasSkills && !hasEdu && !hasCerts) return null;
 
       return (
-        <section id="about" className="studio-section scroll-mt-20 border-t border-border">
+        <Reveal>
+          <section id="about" className="studio-section scroll-mt-20 border-t border-border">
           <div className="mb-8 flex flex-col gap-2 md:flex-row md:items-end md:justify-between">
             <h2 className="font-display text-3xl text-fg sm:text-4xl">{heading}</h2>
             {subheading ? (
@@ -223,8 +243,12 @@ async function HomeContent() {
                     <div key={group} className="space-y-2.5">
                       <p className="text-xs text-muted">{group}</p>
                       <ul className="space-y-1.5 text-sm text-fg-secondary">
-                        {list.map((skill) => (
-                          <li key={skill.id}>{skill.name}</li>
+                        {list.map((skill, sIdx) => (
+                          <li key={skill.id}>
+                            <StaggerItem index={sIdx} stepMs={45}>
+                              {skill.name}
+                            </StaggerItem>
+                          </li>
                         ))}
                       </ul>
                     </div>
@@ -342,25 +366,28 @@ async function HomeContent() {
             })()}
           </div>
         </section>
+        </Reveal>
       );
     },
 
     faq: ({ heading, subheading }) => {
       if (data.faqs.length === 0) return null;
       return (
-        <section id="faq" className="studio-section scroll-mt-20 border-t border-border">
-          <div className="mb-10 text-center">
-            <h2 className="font-display text-3xl text-fg sm:text-4xl">{heading}</h2>
-            {subheading ? (
-              <p className="mx-auto mt-2 max-w-[48ch] text-sm text-muted">
-                {stripTrailingPeriod(subheading)}
-              </p>
-            ) : null}
-          </div>
-          <div className="w-full">
-            <FaqAccordion items={data.faqs} />
-          </div>
-        </section>
+        <Reveal>
+          <section id="faq" className="studio-section scroll-mt-20 border-t border-border">
+            <div className="mb-10 text-center">
+              <h2 className="font-display text-3xl text-fg sm:text-4xl">{heading}</h2>
+              {subheading ? (
+                <p className="mx-auto mt-2 max-w-[48ch] text-sm text-muted">
+                  {stripTrailingPeriod(subheading)}
+                </p>
+              ) : null}
+            </div>
+            <div className="w-full">
+              <FaqAccordion items={data.faqs} />
+            </div>
+          </section>
+        </Reveal>
       );
     },
 
@@ -372,7 +399,8 @@ async function HomeContent() {
         { label: "Location", value: cfg.location },
       ].filter((item) => item.value.trim().length > 0);
       return (
-        <section id="contact" className="studio-section scroll-mt-20 border-t border-border">
+        <Reveal>
+          <section id="contact" className="studio-section scroll-mt-20 border-t border-border">
           <div className="grid gap-8 lg:grid-cols-12">
             <div className="flex flex-col justify-between gap-6 lg:col-span-5">
               <div>
@@ -459,12 +487,14 @@ async function HomeContent() {
             </div>
           </div>
         </section>
+        </Reveal>
       );
     },
   };
 
   return (
     <>
+      <ScrollProgressBar />
       <HashScroll />
       <SiteHeader
         logoText={settings?.logoText || siteName}
@@ -521,72 +551,97 @@ async function HomeContent() {
               <div className="relative z-10 grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
                 <div className={hero.showreelVisible && !isFull ? "lg:col-span-6" : "lg:col-span-8"}>
                   {hero.badgeVisible && hero.badgeText ? (
-                    <p className="mb-5 inline-flex items-center gap-2 text-xs text-muted">
-                      <span className="h-1.5 w-1.5 rounded-full bg-accent" aria-hidden="true" />
+                    <p
+                      className="studio-hero-fade mb-5 inline-flex items-center gap-2 text-xs text-muted"
+                      style={{ "--hero-delay": "0ms" } as CSSProperties}
+                    >
+                      <span className="studio-live-dot h-1.5 w-1.5 rounded-full bg-accent" aria-hidden="true" />
                       <span>{stripTrailingPeriod(hero.badgeText)}</span>
                     </p>
                   ) : null}
 
                   <h1 className="font-display text-[clamp(2.25rem,5vw,3.75rem)] leading-[1.06] text-fg">
-                    {stripTrailingPeriod(hero.headline)}
+                    <span className="studio-mask-line">
+                      <span
+                        className="studio-mask-inner"
+                        style={{ "--hero-delay": "80ms" } as CSSProperties}
+                      >
+                        {stripTrailingPeriod(hero.headline)}
+                      </span>
+                    </span>
                   </h1>
 
                   {hero.subheadline ? (
-                    <p className="mt-5 max-w-[46ch] text-base leading-relaxed text-fg-secondary sm:text-lg">
+                    <p
+                      className="studio-hero-fade mt-5 max-w-[46ch] text-base leading-relaxed text-fg-secondary sm:text-lg"
+                      style={{ "--hero-delay": "170ms" } as CSSProperties}
+                    >
                       {hero.subheadline}
                     </p>
                   ) : null}
 
-                  <div className="mt-8 flex flex-wrap items-center gap-3">
+                  <div
+                    className="studio-hero-fade mt-8 flex flex-wrap items-center gap-3"
+                    style={{ "--hero-delay": "250ms" } as CSSProperties}
+                  >
                     {hero.primaryCtaVisible && hero.primaryCtaLabel ? (
-                      <Link
-                        href={hero.primaryCtaHref}
-                        className="bento-btn-primary inline-flex h-11 items-center justify-center px-5 text-sm"
-                      >
-                        {hero.primaryCtaLabel}
-                      </Link>
+                      <MagneticWrap strength={4}>
+                        <Link
+                          href={hero.primaryCtaHref}
+                          className="bento-btn-primary studio-btn-shine inline-flex h-11 items-center justify-center px-5 text-sm"
+                        >
+                          {hero.primaryCtaLabel}
+                        </Link>
+                      </MagneticWrap>
                     ) : null}
                     {hero.secondaryCtaVisible && hero.secondaryCtaLabel ? (
-                      <Link
-                        href={hero.secondaryCtaHref}
-                        className="bento-btn-secondary inline-flex h-11 items-center justify-center px-5 text-sm"
-                      >
-                        {hero.secondaryCtaLabel}
-                      </Link>
+                      <MagneticWrap strength={3}>
+                        <Link
+                          href={hero.secondaryCtaHref}
+                          className="bento-btn-secondary studio-btn-shine inline-flex h-11 items-center justify-center px-5 text-sm"
+                        >
+                          {hero.secondaryCtaLabel}
+                        </Link>
+                      </MagneticWrap>
                     ) : null}
                   </div>
                 </div>
 
                 {hero.showreelVisible && !isFull ? (
-                  <div className="lg:col-span-6">
-                    <div
-                      className={`relative overflow-hidden ${
-                        isPortrait ? "mx-auto max-w-[400px] lg:ml-auto lg:mr-0" : "w-full"
-                      }`}
-                      style={{ height: `clamp(240px, 52vw, ${heightPx}px)` }}
-                    >
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img
-                        src={imgSrc}
-                        alt={siteName}
-                        className="h-full w-full object-cover"
-                        style={{
-                          objectPosition: `${frame.x}% ${frame.y}%`,
-                          transform: `scale(${frame.scale})`,
-                          transformOrigin: `${frame.x}% ${frame.y}%`,
-                        }}
-                      />
-                      {frame.softFade ? (
-                        <div
-                          aria-hidden="true"
-                          className="pointer-events-none absolute inset-0"
+                  <div
+                    className="studio-hero-fade lg:col-span-6"
+                    style={{ "--hero-delay": "310ms" } as CSSProperties}
+                  >
+                    <HeroParallax maxOffset={5}>
+                      <div
+                        className={`relative overflow-hidden ${
+                          isPortrait ? "mx-auto max-w-[400px] lg:ml-auto lg:mr-0" : "w-full"
+                        }`}
+                        style={{ height: `clamp(240px, 52vw, ${heightPx}px)` }}
+                      >
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img
+                          src={imgSrc}
+                          alt={siteName}
+                          className="h-full w-full object-cover"
                           style={{
-                            background:
-                              "linear-gradient(to top, var(--bg) 0%, transparent 32%), radial-gradient(circle at 50% 42%, transparent 55%, var(--bg) 100%)",
+                            objectPosition: `${frame.x}% ${frame.y}%`,
+                            transform: `scale(${frame.scale})`,
+                            transformOrigin: `${frame.x}% ${frame.y}%`,
                           }}
                         />
-                      ) : null}
-                    </div>
+                        {frame.softFade ? (
+                          <div
+                            aria-hidden="true"
+                            className="pointer-events-none absolute inset-0"
+                            style={{
+                              background:
+                                "linear-gradient(to top, var(--bg) 0%, transparent 32%), radial-gradient(circle at 50% 42%, transparent 55%, var(--bg) 100%)",
+                            }}
+                          />
+                        ) : null}
+                      </div>
+                    </HeroParallax>
                   </div>
                 ) : null}
               </div>
