@@ -39,7 +39,7 @@ export async function PUT(
   const now = new Date().toISOString();
   let item;
 
-  if (key === "privacy" || key === "footer") {
+  if (key === "privacy" || key === "footer" || key === "ticker") {
     const [upserted] = await db
       .insert(sections)
       .values({

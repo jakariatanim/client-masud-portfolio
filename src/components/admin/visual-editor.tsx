@@ -34,10 +34,17 @@ import {
 import { UploadButton } from "./upload-button";
 import { InboxPanel } from "./inbox-panel";
 import { parseFooterConfig, serializeFooterConfig, type FooterConfig } from "@/lib/footer-config";
+import {
+  DEFAULT_TICKER_CONFIG,
+  parseTickerConfig,
+  serializeTickerConfig,
+  type TickerConfig,
+} from "@/lib/ticker-config";
 
 type SectionTab =
   | "navbar"
   | "hero"
+  | "ticker"
   | "services"
   | "work"
   | "process"
@@ -84,6 +91,7 @@ interface SelectedTarget {
 const LEFT_SECTIONS: { key: SectionTab; label: string; icon: typeof Sparkles; group: "canvas" | "system" }[] = [
   { key: "navbar", label: "Navigation Bar", icon: Navigation, group: "canvas" },
   { key: "hero", label: "Hero", icon: Sparkles, group: "canvas" },
+  { key: "ticker", label: "Ticker Strip", icon: ListOrdered, group: "canvas" },
   { key: "services", label: "Services", icon: LayoutGrid, group: "canvas" },
   { key: "work", label: "Work / Projects", icon: Play, group: "canvas" },
   { key: "process", label: "How I Work", icon: ListOrdered, group: "canvas" },
@@ -308,6 +316,7 @@ export function VisualEditor({ username }: { username: string }) {
     setActiveTab(tab);
     if (tab === "navbar") setSelected({ kind: "nav-brand" });
     else if (tab === "hero") setSelected({ kind: "hero-headline" });
+    else if (tab === "ticker") setSelected({ kind: "ticker-editor" });
     else if (tab === "services") setSelected({ kind: "section-meta", id: undefined });
     else if (tab === "work") setSelected({ kind: "section-meta" });
     else if (tab === "process") setSelected({ kind: "section-meta" });
@@ -377,6 +386,29 @@ export function VisualEditor({ username }: { username: string }) {
         setSavedData((prev) => ({ ...prev, hero: { ...data.hero } }));
       }
       showToast(res.ok ? "ok" : "err", res.ok ? "Hero saved" : json.error || "Save failed");
+    } finally {
+      setSaving(false);
+    }
+  }
+
+  async function saveTickerConfig(cfg: TickerConfig) {
+    setSaving(true);
+    try {
+      const res = await fetch("/api/admin/sections/ticker", {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          heading: "Ticker Strip",
+          subheading: serializeTickerConfig(cfg),
+          isVisible: false,
+        }),
+      });
+      if (res.ok) {
+        await loadAll();
+        showToast("ok", "Ticker strip saved");
+      } else {
+        showToast("err", "Save failed");
+      }
     } finally {
       setSaving(false);
     }
@@ -587,6 +619,14 @@ export function VisualEditor({ username }: { username: string }) {
       }
       if (activeTab === "settings") {
         return { ...prev, settings: { ...savedData.settings } };
+      }
+      if (activeTab === "ticker") {
+        return {
+          ...prev,
+          sections: prev.sections.map((s) =>
+            s.key === "ticker" ? savedData.sections.find((x) => x.key === "ticker") ?? s : s,
+          ),
+        };
       }
       if (activeTab === "services") {
         return {
@@ -1081,6 +1121,84 @@ export function VisualEditor({ username }: { username: string }) {
                 </div>
               </div>
             ) : null}
+          </div>
+        </div>
+      );
+    }
+
+    if (activeTab === "ticker") {
+      const tickerRow = sectionOf("ticker");
+      const tickerCfg = parseTickerConfig(tickerRow?.subheading);
+      const updateTickerLocal = (nextCfg: TickerConfig) => {
+        const serialized = serializeTickerConfig(nextCfg);
+        setData((prev) => {
+          const exists = prev.sections.some((s) => s.key === "ticker");
+          if (exists) {
+            return {
+              ...prev,
+              sections: prev.sections.map((s) =>
+                s.key === "ticker" ? { ...s, subheading: serialized } : s,
+              ),
+            };
+          }
+          return {
+            ...prev,
+            sections: [
+              ...prev.sections,
+              { key: "ticker", heading: "Ticker Strip", subheading: serialized, sortOrder: 1, isVisible: false },
+            ],
+          };
+        });
+      };
+
+      return (
+        <div className="mx-auto max-w-4xl space-y-6 p-6">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <button
+              type="button"
+              onClick={() => setSelected({ kind: "ticker-editor" })}
+              className={`rounded-xl px-2 py-1 text-left cursor-pointer ${selectRing(selected.kind === "ticker-editor")}`}
+            >
+              <h2 className="font-display text-2xl text-fg">Hero Ticker Strip</h2>
+              <p className="text-xs text-muted">
+                {tickerCfg.enabled ? "Visible below Hero" : "Hidden"} · Click any item to edit, reorder, or delete
+              </p>
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                const nextItems = [...tickerCfg.items, "New Item"];
+                updateTickerLocal({ ...tickerCfg, items: nextItems });
+                setSelected({ kind: "ticker-item", id: nextItems.length - 1 });
+              }}
+              className="bento-btn-secondary inline-flex h-9 items-center gap-1.5 px-3 text-xs cursor-pointer"
+            >
+              <Plus className="h-3.5 w-3.5" strokeWidth={1.5} aria-hidden="true" /> Add item
+            </button>
+          </div>
+
+          <div
+            className={`bento-card flex flex-wrap items-center gap-2.5 p-5 ${
+              !tickerCfg.enabled ? "opacity-45" : ""
+            }`}
+          >
+            {tickerCfg.items.length === 0 ? (
+              <p className="text-xs text-muted">No ticker items yet. Click &ldquo;Add item&rdquo; to add one.</p>
+            ) : (
+              tickerCfg.items.map((item, idx) => (
+                <button
+                  key={`${item}-${idx}`}
+                  type="button"
+                  onClick={() => setSelected({ kind: "ticker-item", id: idx })}
+                  className={`inline-flex items-center gap-2 rounded-lg border border-border bg-bg px-3.5 py-2 font-mono text-xs uppercase tracking-wider text-fg-secondary cursor-pointer ${selectRing(
+                    selected.kind === "ticker-item" && selected.id === idx,
+                  )}`}
+                >
+                  <span className="h-1.5 w-1.5 rounded-full bg-accent/80" aria-hidden="true" />
+                  <span>{item}</span>
+                </button>
+              ))
+            )}
           </div>
         </div>
       );
@@ -1838,6 +1956,133 @@ export function VisualEditor({ username }: { username: string }) {
               saving={saving}
               saved={justSaved}
               onClick={() => void saveSectionMeta("contact")}
+            />
+          </div>
+        </div>
+      );
+    }
+
+    if (k === "ticker-editor" || k === "ticker-item") {
+      const tickerRow = sectionOf("ticker");
+      const tickerCfg = parseTickerConfig(tickerRow?.subheading);
+      const updateTickerLocal = (nextCfg: TickerConfig) => {
+        const serialized = serializeTickerConfig(nextCfg);
+        setData((prev) => {
+          const exists = prev.sections.some((s) => s.key === "ticker");
+          if (exists) {
+            return {
+              ...prev,
+              sections: prev.sections.map((s) =>
+                s.key === "ticker" ? { ...s, subheading: serialized } : s,
+              ),
+            };
+          }
+          return {
+            ...prev,
+            sections: [
+              ...prev.sections,
+              { key: "ticker", heading: "Ticker Strip", subheading: serialized, sortOrder: 1, isVisible: false },
+            ],
+          };
+        });
+      };
+
+      if (k === "ticker-item" && typeof selected.id === "number" && tickerCfg.items[selected.id] !== undefined) {
+        const idx = selected.id;
+        const val = tickerCfg.items[idx] ?? "";
+        const moveTickerItem = (dir: -1 | 1) => {
+          const target = idx + dir;
+          if (target < 0 || target >= tickerCfg.items.length) return;
+          const nextItems = [...tickerCfg.items];
+          const [moved] = nextItems.splice(idx, 1);
+          nextItems.splice(target, 0, moved);
+          updateTickerLocal({ ...tickerCfg, items: nextItems });
+          setSelected({ kind: "ticker-item", id: target });
+        };
+
+        return (
+          <div className="space-y-4">
+            <p className="font-mono text-xs text-accent">Ticker Item #{idx + 1}</p>
+            <TextField
+              label="Label"
+              value={val}
+              onChange={(v) => {
+                const nextItems = tickerCfg.items.map((item, i) => (i === idx ? v : item));
+                updateTickerLocal({ ...tickerCfg, items: nextItems });
+              }}
+            />
+            <div className="flex gap-2">
+              <button
+                type="button"
+                onClick={() => moveTickerItem(-1)}
+                className="bento-btn-secondary flex h-8 flex-1 items-center justify-center gap-1 text-xs cursor-pointer"
+              >
+                <ArrowUp className="h-3.5 w-3.5" strokeWidth={1.5} /> Earlier
+              </button>
+              <button
+                type="button"
+                onClick={() => moveTickerItem(1)}
+                className="bento-btn-secondary flex h-8 flex-1 items-center justify-center gap-1 text-xs cursor-pointer"
+              >
+                <ArrowDown className="h-3.5 w-3.5" strokeWidth={1.5} /> Later
+              </button>
+            </div>
+            <div className="flex gap-2">
+              <button
+                type="button"
+                onClick={() => resetSection("ticker")}
+                className="bento-btn-secondary inline-flex h-9 items-center justify-center gap-1.5 px-3 text-xs cursor-pointer"
+              >
+                <RotateCcw className="h-3.5 w-3.5" strokeWidth={1.5} /> Reset
+              </button>
+              <SaveButton
+                label="Save ticker"
+                saving={saving}
+                saved={justSaved}
+                onClick={() => void saveTickerConfig(tickerCfg)}
+              />
+            </div>
+            <button
+              type="button"
+              onClick={() => {
+                const nextItems = tickerCfg.items.filter((_, i) => i !== idx);
+                const nextCfg = { ...tickerCfg, items: nextItems };
+                updateTickerLocal(nextCfg);
+                setSelected({ kind: "ticker-editor" });
+                void saveTickerConfig(nextCfg);
+              }}
+              className="inline-flex h-8 w-full items-center justify-center gap-1 rounded-lg border border-negative/40 text-xs text-negative cursor-pointer"
+            >
+              <Trash2 className="h-3.5 w-3.5" strokeWidth={1.5} /> Delete
+            </button>
+          </div>
+        );
+      }
+
+      return (
+        <div className="space-y-4">
+          <p className="font-mono text-xs text-accent">Ticker Strip Settings</p>
+          <ToggleField
+            label="Show Ticker Strip below Hero"
+            checked={tickerCfg.enabled}
+            onChange={(v) => updateTickerLocal({ ...tickerCfg, enabled: v })}
+          />
+          <p className="text-xs text-muted">
+            Click any item pill on the canvas to edit its text, change order, or delete it.
+          </p>
+          <div className="flex gap-2">
+            <button
+              type="button"
+              onClick={() => updateTickerLocal(DEFAULT_TICKER_CONFIG)}
+              className="bento-btn-secondary inline-flex h-9 items-center justify-center gap-1.5 px-3 text-xs cursor-pointer"
+            >
+              <RotateCcw className="h-3.5 w-3.5" strokeWidth={1.5} /> Default
+            </button>
+            <SaveButton
+              label="Save ticker"
+              saving={saving}
+              saved={justSaved}
+              onClick={() => void saveTickerConfig(tickerCfg)}
             />
           </div>
         </div>

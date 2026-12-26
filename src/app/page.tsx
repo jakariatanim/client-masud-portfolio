@@ -21,6 +21,7 @@ import { InteractiveServices } from "@/components/motion/interactive-services";
 import { CopyEmailButton } from "@/components/copy-email-button";
 import { parseHeroFrame } from "@/lib/hero-frame";
 import { parseContactConfig } from "@/lib/contact-config";
+import { parseTickerConfig } from "@/lib/ticker-config";
 
 function stripTrailingPeriod(text: string): string {
   return text.trim().replace(/\.$/, "");
@@ -619,15 +620,12 @@ async function HomeContent() {
           );
         })() : null}
 
-        <StudioTicker
-          items={[
-            ...data.services.map((s) => s.title),
-            "Reels & Shorts",
-            "Retention Cuts",
-            "Ad Creatives",
-            "Conversion Funnels",
-          ]}
-        />
+        {(() => {
+          const tickerSection = sections.find((s) => s.key === "ticker");
+          const tickerCfg = parseTickerConfig(tickerSection?.subheading);
+          if (!tickerCfg.enabled || tickerCfg.items.length === 0) return null;
+          return <StudioTicker items={tickerCfg.items} />;
+        })()}
 
         {sections.map((section) => {
           if (!section.isVisible) return null;
