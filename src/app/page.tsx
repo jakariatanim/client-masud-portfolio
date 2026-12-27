@@ -539,7 +539,7 @@ async function HomeContent() {
                     </div>
                   ) : null}
 
-                  <h1 className="font-display text-[clamp(2.1rem,4.2vw,3.35rem)] leading-[1.08] font-semibold text-fg">
+                  <h1 className="font-display text-[clamp(2.1rem,4.2vw,3.35rem)] leading-[1.2] font-semibold text-fg">
                     <WordReveal
                       text={stripTrailingPeriod(hero.headline)}
                       baseDelayMs={80}

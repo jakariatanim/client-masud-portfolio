@@ -98,7 +98,10 @@ export function WordReveal({
   return (
     <>
       {words.map((word, idx) => (
-        <span key={`${word}-${idx}`} className="inline-block overflow-hidden align-bottom mr-[0.26em] last:mr-0">
+        <span
+          key={`${word}-${idx}`}
+          className="inline-block overflow-hidden align-bottom pb-[0.16em] -mb-[0.16em] mr-[0.26em] last:mr-0"
+        >
           <span
             className={`studio-mask-inner ${idx >= accentStart ? "text-accent" : ""}`}
             style={{ "--hero-delay": `${baseDelayMs + idx * stepMs}ms` } as CSSProperties}
