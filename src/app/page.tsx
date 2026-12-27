@@ -76,13 +76,13 @@ async function HomeContent() {
       return (
         <Reveal>
           <section id="services" className="studio-section scroll-mt-20 border-t border-border">
-            <div className="mb-8 flex flex-col gap-2 md:flex-row md:items-end md:justify-between">
+            <div className="mb-8 flex flex-col gap-2 text-center md:flex-row md:items-end md:justify-between md:text-left">
               <div>
                 <span className="studio-eyebrow mb-3">Disciplines</span>
                 <h2 className="font-display text-3xl text-fg sm:text-4xl">{heading}</h2>
               </div>
               {subheading ? (
-                <p className="max-w-[46ch] text-sm text-muted">
+                <p className="mx-auto max-w-[46ch] text-sm text-muted md:mx-0">
                   {stripTrailingPeriod(subheading)}
                 </p>
               ) : null}
@@ -113,13 +113,13 @@ async function HomeContent() {
       return (
         <Reveal>
           <section id="process" className="studio-section scroll-mt-20 border-t border-border">
-            <div className="mb-8 flex flex-col gap-2 md:flex-row md:items-end md:justify-between">
+            <div className="mb-8 flex flex-col gap-2 text-center md:flex-row md:items-end md:justify-between md:text-left">
               <div>
                 <span className="studio-eyebrow mb-3">Process</span>
                 <h2 className="font-display text-3xl text-fg sm:text-4xl">{heading}</h2>
               </div>
               {subheading ? (
-                <p className="max-w-[46ch] text-sm text-muted">
+                <p className="mx-auto max-w-[46ch] text-sm text-muted md:mx-0">
                   {stripTrailingPeriod(subheading)}
                 </p>
               ) : null}
@@ -185,13 +185,13 @@ async function HomeContent() {
       return (
         <Reveal>
           <section id="about" className="studio-section scroll-mt-20 border-t border-border">
-          <div className="mb-8 flex flex-col gap-2 md:flex-row md:items-end md:justify-between">
+          <div className="mb-8 flex flex-col gap-2 text-center md:flex-row md:items-end md:justify-between md:text-left">
             <div>
               <span className="studio-eyebrow mb-3">Profile</span>
               <h2 className="font-display text-3xl text-fg sm:text-4xl">{heading}</h2>
             </div>
             {subheading ? (
-              <p className="max-w-[46ch] text-sm text-muted">
+              <p className="mx-auto max-w-[46ch] text-sm text-muted md:mx-0">
                 {stripTrailingPeriod(subheading)}
               </p>
             ) : null}
@@ -199,7 +199,7 @@ async function HomeContent() {
 
           <div className="grid gap-4 lg:grid-cols-12">
             {hasBio ? (
-              <SpotlightCard className="bento-card flex min-w-0 flex-col justify-between p-5 sm:p-6 lg:col-span-5">
+              <SpotlightCard className="bento-card flex min-w-0 flex-col justify-between p-5 text-center sm:p-6 lg:col-span-5 lg:text-left">
                 <div className="min-w-0">
                   <h3 className="font-display text-xl text-fg">Background</h3>
                   <p className="mt-3 break-words text-sm leading-relaxed text-fg-secondary">
@@ -215,7 +215,7 @@ async function HomeContent() {
             ) : null}
 
             {hasSkills ? (
-              <SpotlightCard className={`bento-card min-w-0 overflow-hidden p-5 sm:p-6 ${hasBio ? "lg:col-span-7" : "lg:col-span-12"}`}>
+              <SpotlightCard className={`bento-card min-w-0 overflow-hidden p-5 text-center sm:p-6 lg:text-left ${hasBio ? "lg:col-span-7" : "lg:col-span-12"}`}>
                 <h3 className="mb-4 font-display text-xl text-fg">Tools</h3>
                 <ToolsMarquee
                   groups={Array.from(skillGroups.entries()).map(([group, list]) => ({
@@ -235,7 +235,7 @@ async function HomeContent() {
                 <>
                   {hasEdu ? (
                     <SpotlightCard
-                      className={`bento-card-sm min-w-0 p-5 sm:p-6 ${
+                      className={`bento-card-sm min-w-0 p-5 text-center sm:p-6 lg:text-left ${
                         bothHalf ? "md:col-span-1 lg:col-span-6" : "lg:col-span-12"
                       }`}
                     >
@@ -271,7 +271,7 @@ async function HomeContent() {
 
                   {hasCerts ? (
                     <SpotlightCard
-                      className={`bento-card-sm min-w-0 p-5 sm:p-6 ${
+                      className={`bento-card-sm min-w-0 p-5 text-center sm:p-6 lg:text-left ${
                         bothHalf ? "md:col-span-1 lg:col-span-6" : "lg:col-span-12"
                       }`}
                     >
@@ -292,7 +292,7 @@ async function HomeContent() {
                                 : "py-3 first:pt-0 last:pb-0"
                             }
                           >
-                            <div className="flex items-baseline justify-between gap-2">
+                            <div className="flex flex-col items-center gap-0.5 lg:flex-row lg:items-baseline lg:justify-between lg:gap-2">
                               <p className="text-sm font-medium text-fg">{cert.title}</p>
                               {cert.issueYear ? (
                                 <span className="shrink-0 font-mono text-xs text-muted tabular-nums">
@@ -372,14 +372,14 @@ async function HomeContent() {
         <Reveal>
           <section id="contact" className="studio-section scroll-mt-20 border-t border-border">
           <div className="grid gap-8 lg:grid-cols-12">
-            <div className="flex min-w-0 flex-col justify-between gap-6 lg:col-span-5">
+            <div className="flex min-w-0 flex-col justify-between gap-6 text-center lg:col-span-5 lg:text-left">
               <div>
                 <span className="studio-eyebrow mb-3">Inquiry</span>
                 <h2 className="font-display text-3xl text-fg sm:text-4xl">
                   {stripTrailingPeriod(heading)}
                 </h2>
                 {cfg.introText ? (
-                  <p className="mt-3 max-w-[44ch] text-sm leading-relaxed text-fg-secondary">
+                  <p className="mx-auto mt-3 max-w-[44ch] text-sm leading-relaxed text-fg-secondary lg:mx-0">
                     {cfg.introText}
                   </p>
                 ) : null}
@@ -387,7 +387,7 @@ async function HomeContent() {
                 {quickItems.length > 0 ? (
                   <dl className="mt-6 space-y-3 border-t border-border pt-5 text-sm">
                     {quickItems.map((item) => (
-                      <div key={item.label} className="flex flex-col gap-0.5">
+                      <div key={item.label} className="flex flex-col items-center gap-0.5 lg:items-start">
                         <dt className="font-mono text-[11px] text-muted">{item.label}</dt>
                         <dd className="text-fg-secondary">{item.value}</dd>
                       </div>
@@ -398,7 +398,7 @@ async function HomeContent() {
 
               <div className="space-y-4 border-t border-border pt-6">
                 {publicEmail ? (
-                  <div className="flex flex-wrap items-center gap-3">
+                  <div className="flex flex-wrap items-center justify-center gap-3 lg:justify-start">
                     <a
                       href={`mailto:${publicEmail}`}
                       className="font-display text-base break-all text-fg transition-colors duration-150 hover:text-accent sm:text-lg sm:break-normal"
@@ -525,10 +525,14 @@ async function HomeContent() {
               ) : null}
 
               <div className="relative z-10 grid items-center gap-6 lg:grid-cols-12 lg:gap-8">
-                <div className={`min-w-0 ${hero.showreelVisible && !isFull ? "lg:col-span-7" : "lg:col-span-8"}`}>
+                <div
+                  className={`order-2 min-w-0 text-center lg:order-1 lg:text-left ${
+                    hero.showreelVisible && !isFull ? "lg:col-span-7" : "lg:col-span-8"
+                  }`}
+                >
                   {hero.badgeVisible && hero.badgeText ? (
                     <div
-                      className="studio-hero-fade mb-5 flex flex-wrap items-center gap-3 text-xs text-muted"
+                      className="studio-hero-fade mb-5 flex flex-wrap items-center justify-center gap-3 text-xs text-muted lg:justify-start"
                       style={{ "--hero-delay": "0ms" } as CSSProperties}
                     >
                       <p className="inline-flex items-center gap-2">
@@ -550,7 +554,7 @@ async function HomeContent() {
 
                   {hero.subheadline ? (
                     <p
-                      className="studio-hero-fade mt-5 max-w-[46ch] text-base leading-relaxed text-fg-secondary sm:text-lg"
+                      className="studio-hero-fade mx-auto mt-5 max-w-[46ch] text-base leading-relaxed text-fg-secondary sm:text-lg lg:mx-0"
                       style={{ "--hero-delay": "340ms" } as CSSProperties}
                     >
                       {hero.subheadline}
@@ -558,7 +562,7 @@ async function HomeContent() {
                   ) : null}
 
                   <div
-                    className="studio-hero-fade mt-8 flex flex-wrap items-center gap-3"
+                    className="studio-hero-fade mt-8 flex flex-wrap items-center justify-center gap-3 lg:justify-start"
                     style={{ "--hero-delay": "440ms" } as CSSProperties}
                   >
                     {hero.primaryCtaVisible && hero.primaryCtaLabel ? (
@@ -593,7 +597,7 @@ async function HomeContent() {
 
                 {hero.showreelVisible && !isFull ? (
                   <div
-                    className="studio-hero-fade min-w-0 lg:col-span-5"
+                    className="studio-hero-fade order-1 min-w-0 lg:order-2 lg:col-span-5"
                     style={{ "--hero-delay": "310ms" } as CSSProperties}
                   >
                     <HeroParallax maxOffset={14}>

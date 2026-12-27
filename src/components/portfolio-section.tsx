@@ -236,13 +236,13 @@ export function PortfolioSection({
     <section id="work" className="studio-section scroll-mt-20 border-t border-border">
       <div className="mb-8 flex flex-col gap-6">
         <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
-          <div>
+          <div className="text-center md:text-left">
             <span className="studio-eyebrow mb-3">Showcase</span>
             <h2 className="font-display text-3xl text-fg sm:text-4xl">
               {heading}
             </h2>
             {subheading ? (
-              <p className="mt-2 max-w-[56ch] text-sm text-muted">{subheading}</p>
+              <p className="mx-auto mt-2 max-w-[56ch] text-sm text-muted md:mx-0">{subheading}</p>
             ) : null}
           </div>
 
@@ -282,7 +282,7 @@ export function PortfolioSection({
           ref={filterGroupRef}
           role="group"
           aria-label="Filter projects by service"
-          className="relative flex flex-wrap gap-2"
+          className="relative flex flex-wrap justify-center gap-2 md:justify-start"
         >
           {filterPill.ready ? (
             <span

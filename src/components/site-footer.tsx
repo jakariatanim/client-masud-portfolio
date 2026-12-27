@@ -16,7 +16,7 @@ export function SiteFooter({
 }: SiteFooterProps) {
   return (
     <footer className="mt-auto border-t border-border bg-bg">
-      <div className="studio-container flex flex-col gap-6 py-8 md:flex-row md:items-center md:justify-between">
+      <div className="studio-container flex flex-col items-center gap-6 py-8 text-center md:flex-row md:items-center md:justify-between md:text-left">
         <div className="space-y-1">
           <p className="font-display text-sm font-medium text-fg">{siteName}</p>
           <p className="text-xs text-muted">
@@ -28,7 +28,7 @@ export function SiteFooter({
 
         <nav
           aria-label="Footer"
-          className="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-muted"
+          className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-sm text-muted md:justify-end"
         >
           {footerConfig.showPrivacy ? (
             <Link
