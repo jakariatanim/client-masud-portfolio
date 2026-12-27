@@ -532,18 +532,25 @@ async function HomeContent() {
                 >
                   {hero.badgeVisible && hero.badgeText ? (
                     <div
-                      className="studio-hero-fade mb-5 flex flex-wrap items-center justify-center gap-3 text-xs text-muted lg:justify-start"
+                      className="studio-hero-fade mb-5 flex justify-center lg:justify-start"
                       style={{ "--hero-delay": "0ms" } as CSSProperties}
                     >
-                      <p className="inline-flex items-center gap-2">
-                        <span className="studio-live-dot h-1.5 w-1.5 rounded-full bg-accent" aria-hidden="true" />
-                        <span>{stripTrailingPeriod(hero.badgeText)}</span>
-                      </p>
-                      <RoleRotator roles={data.services.map((s) => s.title)} />
+                      <div className="inline-flex max-w-full flex-wrap items-center justify-center gap-x-2.5 gap-y-1 rounded-full border border-border bg-surface/85 px-3.5 py-1.5 text-xs text-fg-secondary">
+                        <span className="inline-flex items-center gap-2">
+                          <span className="studio-live-dot h-1.5 w-1.5 shrink-0 rounded-full bg-accent" aria-hidden="true" />
+                          <span>{stripTrailingPeriod(hero.badgeText)}</span>
+                        </span>
+                        {data.services.length > 0 ? (
+                          <>
+                            <span className="text-border-strong" aria-hidden="true">|</span>
+                            <RoleRotator roles={data.services.map((s) => s.title)} inline />
+                          </>
+                        ) : null}
+                      </div>
                     </div>
                   ) : null}
 
-                  <h1 className="font-display text-[clamp(2.1rem,4.2vw,3.35rem)] leading-[1.2] font-semibold text-fg">
+                  <h1 className="font-display text-[clamp(1.9rem,5.4vw,3.35rem)] leading-[1.2] font-semibold text-fg">
                     <WordReveal
                       text={stripTrailingPeriod(hero.headline)}
                       baseDelayMs={80}
@@ -627,7 +634,7 @@ async function HomeContent() {
                           style={
                             isFree
                               ? {
-                                  maxHeight: `clamp(300px, 62vw, ${heightPx}px)`,
+                                  maxHeight: `clamp(230px, 56vw, ${heightPx}px)`,
                                 }
                               : {
                                   objectPosition: `${frame.x}% ${frame.y}%`,

@@ -95,21 +95,44 @@ export function WordReveal({
     accentLastWords > 0 && words.length > accentLastWords
       ? words.length - accentLastWords
       : words.length;
+  const leadWords = words.slice(0, accentStart);
+  const accentWords = words.slice(accentStart);
+
   return (
     <>
-      {words.map((word, idx) => (
+      {leadWords.map((word, idx) => (
         <span
           key={`${word}-${idx}`}
           className="inline-block overflow-hidden align-bottom pb-[0.16em] -mb-[0.16em] mr-[0.26em] last:mr-0"
         >
           <span
-            className={`studio-mask-inner ${idx >= accentStart ? "text-accent" : ""}`}
+            className="studio-mask-inner"
             style={{ "--hero-delay": `${baseDelayMs + idx * stepMs}ms` } as CSSProperties}
           >
             {word}
           </span>
         </span>
       ))}
+      {accentWords.length > 0 ? (
+        <span className="inline-block whitespace-nowrap">
+          {accentWords.map((word, idx) => {
+            const wordIdx = accentStart + idx;
+            return (
+              <span
+                key={`${word}-${wordIdx}`}
+                className="inline-block overflow-hidden align-bottom pb-[0.16em] -mb-[0.16em] mr-[0.26em] last:mr-0"
+              >
+                <span
+                  className="studio-mask-inner text-accent"
+                  style={{ "--hero-delay": `${baseDelayMs + wordIdx * stepMs}ms` } as CSSProperties}
+                >
+                  {word}
+                </span>
+              </span>
+            );
+          })}
+        </span>
+      ) : null}
     </>
   );
 }
