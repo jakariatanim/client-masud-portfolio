@@ -597,61 +597,51 @@ async function HomeContent() {
                     style={{ "--hero-delay": "310ms" } as CSSProperties}
                   >
                     <HeroParallax maxOffset={14}>
-                      <div className="relative">
-                        {/* Subtle radial teal ambient glow behind the portrait */}
-                        <div
-                          aria-hidden="true"
-                          className="pointer-events-none absolute -inset-8 -z-10 blur-2xl"
-                          style={{
-                            background:
-                              "radial-gradient(circle at 55% 45%, rgba(45, 212, 191, 0.16) 0%, rgba(45, 212, 191, 0.05) 42%, transparent 72%)",
-                          }}
-                        />
-                        <div
-                          className={`relative overflow-hidden ${
+                      <div
+                        className={`relative overflow-hidden ${
+                          isFree
+                            ? "mx-auto flex items-center justify-center"
+                            : isPortrait
+                              ? "mx-auto max-w-[440px]"
+                              : "w-full"
+                        }`}
+                        style={
+                          isFree
+                            ? undefined
+                            : { height: `clamp(240px, 52vw, ${heightPx}px)` }
+                        }
+                      >
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img
+                          src={imgSrc}
+                          alt={siteName}
+                          className={
                             isFree
-                              ? "mx-auto flex items-center justify-center"
-                              : isPortrait
-                                ? "mx-auto max-w-[440px]"
-                                : "w-full"
-                          }`}
+                              ? "h-auto w-auto max-w-full object-contain"
+                              : "h-full w-full object-cover"
+                          }
                           style={
                             isFree
-                              ? undefined
-                              : { height: `clamp(240px, 52vw, ${heightPx}px)` }
+                              ? {
+                                  maxHeight: `clamp(300px, 62vw, ${heightPx}px)`,
+                                }
+                              : {
+                                  objectPosition: `${frame.x}% ${frame.y}%`,
+                                  transform: `scale(${frame.scale})`,
+                                  transformOrigin: `${frame.x}% ${frame.y}%`,
+                                }
                           }
-                        >
-                          {/* eslint-disable-next-line @next/next/no-img-element */}
-                          <img
-                            src={imgSrc}
-                            alt={siteName}
-                            className={
-                              isFree
-                                ? "h-auto w-auto max-w-full object-contain"
-                                : "h-full w-full object-cover"
-                            }
-                            style={
-                              isFree
-                                ? {
-                                    maxHeight: `clamp(300px, 62vw, ${heightPx}px)`,
-                                  }
-                                : {
-                                    objectPosition: `${frame.x}% ${frame.y}%`,
-                                    transform: `scale(${frame.scale})`,
-                                    transformOrigin: `${frame.x}% ${frame.y}%`,
-                                  }
-                            }
-                          />
+                        />
+                        {frame.softFade ? (
                           <div
                             aria-hidden="true"
                             className="pointer-events-none absolute inset-0"
                             style={{
-                              background: frame.softFade
-                                ? "linear-gradient(to top, var(--bg) 0%, color-mix(in srgb, var(--bg) 60%, transparent) 16%, transparent 38%), radial-gradient(circle at 50% 42%, transparent 55%, var(--bg) 100%)"
-                                : "linear-gradient(to top, var(--bg) 0%, transparent 24%)",
+                              background:
+                                "linear-gradient(to top, var(--bg) 0%, transparent 32%), radial-gradient(circle at 50% 42%, transparent 55%, var(--bg) 100%)",
                             }}
                           />
-                        </div>
+                        ) : null}
                       </div>
                     </HeroParallax>
                   </div>
