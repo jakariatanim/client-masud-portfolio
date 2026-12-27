@@ -524,8 +524,8 @@ async function HomeContent() {
                 </>
               ) : null}
 
-              <div className="relative z-10 grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
-                <div className={hero.showreelVisible && !isFull ? "lg:col-span-6" : "lg:col-span-8"}>
+              <div className="relative z-10 grid items-center gap-8 lg:grid-cols-12 lg:gap-8">
+                <div className={hero.showreelVisible && !isFull ? "lg:col-span-7" : "lg:col-span-8"}>
                   {hero.badgeVisible && hero.badgeText ? (
                     <div
                       className="studio-hero-fade mb-5 flex flex-wrap items-center gap-3 text-xs text-muted"
@@ -539,8 +539,13 @@ async function HomeContent() {
                     </div>
                   ) : null}
 
-                  <h1 className="font-display text-[clamp(2.25rem,5vw,3.75rem)] leading-[1.06] text-fg">
-                    <WordReveal text={stripTrailingPeriod(hero.headline)} baseDelayMs={80} stepMs={55} />
+                  <h1 className="font-display text-[clamp(2.1rem,4.2vw,3.35rem)] leading-[1.08] font-semibold text-fg">
+                    <WordReveal
+                      text={stripTrailingPeriod(hero.headline)}
+                      baseDelayMs={80}
+                      stepMs={55}
+                      accentLastWords={2}
+                    />
                   </h1>
 
                   {hero.subheadline ? (
@@ -577,59 +582,76 @@ async function HomeContent() {
                       </MagneticWrap>
                     ) : null}
                   </div>
+
+                  <p
+                    className="studio-hero-fade mt-5 text-xs tracking-wide text-muted"
+                    style={{ "--hero-delay": "520ms" } as CSSProperties}
+                  >
+                    Reels &amp; YouTube · Brand Graphics · Meta Ad Funnels
+                  </p>
                 </div>
 
                 {hero.showreelVisible && !isFull ? (
                   <div
-                    className="studio-hero-fade lg:col-span-6"
+                    className="studio-hero-fade lg:col-span-5"
                     style={{ "--hero-delay": "310ms" } as CSSProperties}
                   >
                     <HeroParallax maxOffset={14}>
-                      <div
-                        className={`relative overflow-hidden ${
-                          isFree
-                            ? "mx-auto flex items-center justify-center lg:ml-auto lg:mr-0"
-                            : isPortrait
-                              ? "mx-auto max-w-[400px] lg:ml-auto lg:mr-0"
-                              : "w-full"
-                        }`}
-                        style={
-                          isFree
-                            ? undefined
-                            : { height: `clamp(240px, 52vw, ${heightPx}px)` }
-                        }
-                      >
-                        {/* eslint-disable-next-line @next/next/no-img-element */}
-                        <img
-                          src={imgSrc}
-                          alt={siteName}
-                          className={
+                      <div className="relative">
+                        {/* Subtle radial teal ambient glow behind the portrait */}
+                        <div
+                          aria-hidden="true"
+                          className="pointer-events-none absolute -inset-8 -z-10 blur-2xl"
+                          style={{
+                            background:
+                              "radial-gradient(circle at 55% 45%, rgba(45, 212, 191, 0.16) 0%, rgba(45, 212, 191, 0.05) 42%, transparent 72%)",
+                          }}
+                        />
+                        <div
+                          className={`relative overflow-hidden ${
                             isFree
-                              ? "h-auto w-auto max-w-full object-contain"
-                              : "h-full w-full object-cover"
-                          }
+                              ? "mx-auto flex items-center justify-center"
+                              : isPortrait
+                                ? "mx-auto max-w-[440px]"
+                                : "w-full"
+                          }`}
                           style={
                             isFree
-                              ? {
-                                  maxHeight: `clamp(300px, 62vw, ${heightPx}px)`,
-                                }
-                              : {
-                                  objectPosition: `${frame.x}% ${frame.y}%`,
-                                  transform: `scale(${frame.scale})`,
-                                  transformOrigin: `${frame.x}% ${frame.y}%`,
-                                }
+                              ? undefined
+                              : { height: `clamp(240px, 52vw, ${heightPx}px)` }
                           }
-                        />
-                        {frame.softFade ? (
+                        >
+                          {/* eslint-disable-next-line @next/next/no-img-element */}
+                          <img
+                            src={imgSrc}
+                            alt={siteName}
+                            className={
+                              isFree
+                                ? "h-auto w-auto max-w-full object-contain"
+                                : "h-full w-full object-cover"
+                            }
+                            style={
+                              isFree
+                                ? {
+                                    maxHeight: `clamp(300px, 62vw, ${heightPx}px)`,
+                                  }
+                                : {
+                                    objectPosition: `${frame.x}% ${frame.y}%`,
+                                    transform: `scale(${frame.scale})`,
+                                    transformOrigin: `${frame.x}% ${frame.y}%`,
+                                  }
+                            }
+                          />
                           <div
                             aria-hidden="true"
                             className="pointer-events-none absolute inset-0"
                             style={{
-                              background:
-                                "linear-gradient(to top, var(--bg) 0%, transparent 32%), radial-gradient(circle at 50% 42%, transparent 55%, var(--bg) 100%)",
+                              background: frame.softFade
+                                ? "linear-gradient(to top, var(--bg) 0%, color-mix(in srgb, var(--bg) 60%, transparent) 16%, transparent 38%), radial-gradient(circle at 50% 42%, transparent 55%, var(--bg) 100%)"
+                                : "linear-gradient(to top, var(--bg) 0%, transparent 24%)",
                             }}
                           />
-                        ) : null}
+                        </div>
                       </div>
                     </HeroParallax>
                   </div>

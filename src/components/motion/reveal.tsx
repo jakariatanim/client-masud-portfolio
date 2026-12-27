@@ -83,18 +83,24 @@ export function WordReveal({
   text,
   baseDelayMs = 80,
   stepMs = 55,
+  accentLastWords = 0,
 }: {
   text: string;
   baseDelayMs?: number;
   stepMs?: number;
+  accentLastWords?: number;
 }) {
   const words = text.split(/\s+/).filter(Boolean);
+  const accentStart =
+    accentLastWords > 0 && words.length > accentLastWords
+      ? words.length - accentLastWords
+      : words.length;
   return (
     <>
       {words.map((word, idx) => (
         <span key={`${word}-${idx}`} className="inline-block overflow-hidden align-bottom mr-[0.26em] last:mr-0">
           <span
-            className="studio-mask-inner"
+            className={`studio-mask-inner ${idx >= accentStart ? "text-accent" : ""}`}
             style={{ "--hero-delay": `${baseDelayMs + idx * stepMs}ms` } as CSSProperties}
           >
             {word}
