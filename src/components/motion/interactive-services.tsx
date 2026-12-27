@@ -24,7 +24,7 @@ export function InteractiveServices({ services }: { services: ServiceItem[] }) {
 
   return (
     <div className="grid gap-5 lg:grid-cols-12">
-      <div className="space-y-2.5 lg:col-span-5" role="tablist" aria-label="Services list">
+      <div className="min-w-0 space-y-2.5 lg:col-span-5" role="tablist" aria-label="Services list">
         {services.map((service, idx) => {
           const active = idx === activeIndex;
           return (
@@ -36,7 +36,7 @@ export function InteractiveServices({ services }: { services: ServiceItem[] }) {
               onClick={() => setActiveIndex(idx)}
               className={`group flex w-full items-center justify-between gap-4 rounded-xl border p-4 text-left transition-[border-color,background-color,transform] duration-200 cursor-pointer ${
                 active
-                  ? "border-accent/60 bg-surface-2/80 text-fg translate-x-1"
+                  ? "border-accent/60 bg-surface-2/80 text-fg lg:translate-x-1"
                   : "border-border bg-surface text-fg-secondary hover:border-border-strong hover:text-fg"
               }`}
             >
@@ -60,8 +60,8 @@ export function InteractiveServices({ services }: { services: ServiceItem[] }) {
         })}
       </div>
 
-      <div className="lg:col-span-7" role="tabpanel">
-        <SpotlightCard tilt className="bento-card flex h-full flex-col justify-between p-7 sm:p-8">
+      <div className="min-w-0 lg:col-span-7" role="tabpanel">
+        <SpotlightCard tilt className="bento-card flex h-full flex-col justify-between p-5 sm:p-8">
           <div key={current.id} className="studio-role-in space-y-5">
             <div className="flex items-center justify-between font-mono text-xs text-muted tabular-nums">
               <span className="text-accent">

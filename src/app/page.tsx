@@ -127,8 +127,8 @@ async function HomeContent() {
             <ProcessTrack>
               <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
                 {data.processSteps.map((step, idx) => (
-                  <StaggerItem key={step.id} index={idx} stepMs={110} className="h-full">
-                    <SpotlightCard className="bento-card group relative z-10 h-full p-6">
+                  <StaggerItem key={step.id} index={idx} stepMs={110} className="h-full min-w-0">
+                    <SpotlightCard className="bento-card group relative z-10 h-full min-w-0 p-5 sm:p-6">
                       <article>
                         <span className="inline-flex h-6 items-center rounded-md border border-border bg-bg px-2 font-mono text-xs text-accent tabular-nums transition-transform duration-200 group-hover:scale-110 group-hover:border-accent/60">
                           {step.stepNumber}
@@ -199,10 +199,10 @@ async function HomeContent() {
 
           <div className="grid gap-4 lg:grid-cols-12">
             {hasBio ? (
-              <SpotlightCard className="bento-card flex flex-col justify-between p-6 lg:col-span-5">
-                <div>
+              <SpotlightCard className="bento-card flex min-w-0 flex-col justify-between p-5 sm:p-6 lg:col-span-5">
+                <div className="min-w-0">
                   <h3 className="font-display text-xl text-fg">Background</h3>
-                  <p className="mt-3 text-sm leading-relaxed text-fg-secondary">
+                  <p className="mt-3 break-words text-sm leading-relaxed text-fg-secondary">
                     {settings?.bio}
                   </p>
                 </div>
@@ -215,7 +215,7 @@ async function HomeContent() {
             ) : null}
 
             {hasSkills ? (
-              <SpotlightCard className={`bento-card p-6 ${hasBio ? "lg:col-span-7" : "lg:col-span-12"}`}>
+              <SpotlightCard className={`bento-card min-w-0 overflow-hidden p-5 sm:p-6 ${hasBio ? "lg:col-span-7" : "lg:col-span-12"}`}>
                 <h3 className="mb-4 font-display text-xl text-fg">Tools</h3>
                 <ToolsMarquee
                   groups={Array.from(skillGroups.entries()).map(([group, list]) => ({
@@ -235,7 +235,7 @@ async function HomeContent() {
                 <>
                   {hasEdu ? (
                     <SpotlightCard
-                      className={`bento-card-sm p-6 ${
+                      className={`bento-card-sm min-w-0 p-5 sm:p-6 ${
                         bothHalf ? "md:col-span-1 lg:col-span-6" : "lg:col-span-12"
                       }`}
                     >
@@ -271,7 +271,7 @@ async function HomeContent() {
 
                   {hasCerts ? (
                     <SpotlightCard
-                      className={`bento-card-sm p-6 ${
+                      className={`bento-card-sm min-w-0 p-5 sm:p-6 ${
                         bothHalf ? "md:col-span-1 lg:col-span-6" : "lg:col-span-12"
                       }`}
                     >
@@ -318,7 +318,7 @@ async function HomeContent() {
                     </SpotlightCard>
                   ) : null}
                   {hero?.cvButtonVisible && settings?.cvUrl ? (
-                    <div className="flex justify-center pt-2 lg:col-span-12">
+                    <div className="flex w-full justify-center pt-2 lg:col-span-12">
                       <a
                         href={settings.cvUrl}
                         target="_blank"
@@ -372,7 +372,7 @@ async function HomeContent() {
         <Reveal>
           <section id="contact" className="studio-section scroll-mt-20 border-t border-border">
           <div className="grid gap-8 lg:grid-cols-12">
-            <div className="flex flex-col justify-between gap-6 lg:col-span-5">
+            <div className="flex min-w-0 flex-col justify-between gap-6 lg:col-span-5">
               <div>
                 <span className="studio-eyebrow mb-3">Inquiry</span>
                 <h2 className="font-display text-3xl text-fg sm:text-4xl">
@@ -401,7 +401,7 @@ async function HomeContent() {
                   <div className="flex flex-wrap items-center gap-3">
                     <a
                       href={`mailto:${publicEmail}`}
-                      className="font-display text-lg text-fg transition-colors duration-150 hover:text-accent"
+                      className="font-display text-base break-all text-fg transition-colors duration-150 hover:text-accent sm:text-lg sm:break-normal"
                     >
                       {publicEmail}
                     </a>
@@ -443,7 +443,7 @@ async function HomeContent() {
               </div>
             </div>
 
-            <SpotlightCard className="bento-card p-6 sm:p-8 lg:col-span-7">
+            <SpotlightCard className="bento-card min-w-0 p-5 sm:p-8 lg:col-span-7">
               {(() => {
                 const contactSection = sections.find((s) => s.key === "contact");
                 const cfg = parseContactConfig(contactSection?.subheading);
@@ -496,7 +496,7 @@ async function HomeContent() {
               className={`studio-enter relative ${
                 isFull
                   ? "my-6 overflow-hidden rounded-2xl px-6 py-14 sm:px-10 sm:py-20 lg:py-28"
-                  : "py-12 sm:py-16 lg:py-24"
+                  : "py-8 sm:py-16 lg:py-24"
               }`}
               style={isFull ? { minHeight: `clamp(380px, 55vw, ${Math.max(frame.height, 480)}px)` } : undefined}
             >
@@ -524,8 +524,8 @@ async function HomeContent() {
                 </>
               ) : null}
 
-              <div className="relative z-10 grid items-center gap-8 lg:grid-cols-12 lg:gap-8">
-                <div className={hero.showreelVisible && !isFull ? "lg:col-span-7" : "lg:col-span-8"}>
+              <div className="relative z-10 grid items-center gap-6 lg:grid-cols-12 lg:gap-8">
+                <div className={`min-w-0 ${hero.showreelVisible && !isFull ? "lg:col-span-7" : "lg:col-span-8"}`}>
                   {hero.badgeVisible && hero.badgeText ? (
                     <div
                       className="studio-hero-fade mb-5 flex flex-wrap items-center gap-3 text-xs text-muted"
@@ -593,7 +593,7 @@ async function HomeContent() {
 
                 {hero.showreelVisible && !isFull ? (
                   <div
-                    className="studio-hero-fade lg:col-span-5"
+                    className="studio-hero-fade min-w-0 lg:col-span-5"
                     style={{ "--hero-delay": "310ms" } as CSSProperties}
                   >
                     <HeroParallax maxOffset={14}>

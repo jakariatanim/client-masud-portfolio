@@ -11,7 +11,7 @@ export function StudioTicker({ items }: { items: string[] }) {
   return (
     <div
       aria-hidden="true"
-      className="studio-marquee-mask overflow-hidden border-y border-border bg-surface/40 py-3"
+      className="studio-marquee-mask w-full max-w-full overflow-hidden border-y border-border bg-surface/40 py-3"
     >
       <div className="studio-marquee-track flex w-max items-center gap-8 whitespace-nowrap font-mono text-xs tracking-widest text-muted uppercase">
         {track.map((label, i) => (
@@ -39,18 +39,18 @@ export function ToolsMarquee({ groups }: { groups: ToolGroupRow[] }) {
   if (visibleGroups.length === 0) return null;
 
   return (
-    <div className="space-y-4">
+    <div className="w-full min-w-0 max-w-full space-y-4 overflow-hidden">
       {visibleGroups.map((row, rowIdx) => {
         const repeatCount = row.tools.length <= 3 ? 6 : 4;
         const track = Array.from({ length: repeatCount }, () => row.tools).flat();
         const isReverse = rowIdx % 2 === 1;
 
         return (
-          <div key={row.group} className="space-y-1.5">
+          <div key={row.group} className="w-full min-w-0 space-y-1.5 overflow-hidden">
             <p className="font-mono text-[11px] tracking-wide text-muted uppercase">
               {row.group}
             </p>
-            <div className="studio-marquee-mask overflow-hidden py-0.5">
+            <div className="studio-marquee-mask w-full overflow-hidden py-0.5">
               <div
                 className={`${
                   isReverse ? "studio-marquee-track-reverse" : "studio-marquee-track"
